@@ -1,75 +1,80 @@
-<!DOCTYPE html><html class="dark" lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Intelligence Factory - Data First</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,400;500;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Intelligence Factory - Data First</title>
+    
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     "colors": {
-                        "on-primary-fixed-variant": "#474747",
-                        "on-tertiary": "#ffffff",
-                        "on-secondary": "#ffffff",
-                        "surface-variant": "#e2e2e2",
-                        "secondary-fixed-dim": "#c7c6c6",
-                        "surface-bright": "#f9f9f9",
-                        "background": "#f9f9f9",
-                        "on-surface-variant": "#4c4546",
-                        "outline-variant": "#cfc4c5",
-                        "tertiary": "#000000",
-                        "on-tertiary-container": "#838483",
-                        "inverse-surface": "#2f3131",
                         "secondary-fixed": "#e4e2e2",
-                        "on-secondary-fixed-variant": "#464747",
-                        "surface-container": "#eeeeee",
-                        "on-primary": "#ffffff",
-                        "primary-container": "#1b1b1b",
-                        "on-primary-fixed": "#1b1b1b",
-                        "secondary-container": "#e1dfdf",
-                        "on-tertiary-fixed-variant": "#454746",
-                        "on-secondary-fixed": "#1b1c1c",
-                        "on-secondary-container": "#626262",
-                        "primary-fixed": "#e2e2e2",
-                        "surface-container-highest": "#e2e2e2",
-                        "on-surface": "#1a1c1c",
-                        "error-container": "#ffdad6",
-                        "on-primary-container": "#848484",
-                        "on-background": "#1a1c1c",
-                        "outline": "#7e7576",
-                        "tertiary-fixed": "#e2e3e1",
-                        "surface-dim": "#dadada",
-                        "error": "#ba1a1a",
-                        "primary-fixed-dim": "#c6c6c6",
-                        "inverse-primary": "#c6c6c6",
-                        "on-error-container": "#93000a",
-                        "surface-container-high": "#e8e8e8",
-                        "surface-tint": "#5e5e5e",
-                        "tertiary-fixed-dim": "#c6c7c5",
-                        "tertiary-container": "#1a1c1b",
-                        "surface-container-low": "#f3f3f4",
-                        "inverse-on-surface": "#f0f1f1",
-                        "secondary": "#5e5e5e",
-                        "surface": "#f9f9f9",
                         "primary": "#000000",
+                        "secondary": "#5e5e5e",
+                        "on-primary-container": "#848484",
+                        "surface-container-low": "#f3f3f4",
+                        "background": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "primary-container": "#1b1b1b",
                         "on-tertiary-fixed": "#1a1c1b",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "inverse-primary": "#c6c6c6",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-fixed-variant": "#454746",
+                        "on-secondary-fixed-variant": "#464747",
+                        "tertiary-fixed": "#e2e3e1",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#7e7576",
+                        "surface": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#000000",
+                        "surface-tint": "#5e5e5e",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-secondary-container": "#626262",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#e1dfdf",
+                        "on-surface-variant": "#4c4546",
+                        "on-tertiary-container": "#838483",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-container": "#1a1c1b",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e2e2e2",
                         "surface-container-lowest": "#ffffff",
-                        "on-error": "#ffffff"
+                        "on-background": "#1a1c1c",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "tertiary-fixed-dim": "#c6c7c5"
                     },
                     "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
                         "full": "9999px"
                     },
                     "spacing": {
                         "grid-unit": "8px",
-                        "margin-desktop": "64px",
+                        "margin-desktop": "48px",
                         "max-width": "1440px",
                         "margin-mobile": "24px",
                         "gutter": "1px"
@@ -78,25 +83,16 @@
                         "label-caps": ["JetBrains Mono"],
                         "headline-lg": ["\"Source Serif 4\""],
                         "display-lg": ["\"Source Serif 4\""],
-                        "body-md": ["Hanken Grotesk"],
+                        "body-md": ["JetBrains Mono"],
                         "label-sm": ["JetBrains Mono"],
                         "body-lg": ["Hanken Grotesk"],
                         "headline-md": ["\"Source Serif 4\""]
-                    },
-                    "fontSize": {
-                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "500" }],
-                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "500" }],
-                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                        "label-sm": ["11px", { "lineHeight": "1.4", "fontWeight": "400" }],
-                        "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }]
                     }
                 }
             }
         }
     </script>
-<style>
+    <style>
         body {
             background-color: #000000;
             color: #ffffff;
@@ -124,43 +120,13 @@
         .border-grid-l { border-left: 1px solid #333333; }
         .border-grid-r { border-right: 1px solid #333333; }
         
-        .nav-link {
-            transition: color 0.2s ease;
-        }
-        
-        .btn-primary {
-            border: 1px solid #ffffff;
-            background-color: #ffffff;
-            color: #000000;
-            transition: all 0.2s ease;
-        }
-        
-        .btn-primary:hover {
-            background-color: transparent;
-            color: #ffffff;
-        }
-        
-        .btn-secondary {
-            border: 1px solid #ffffff;
-            background-color: transparent;
-            color: #ffffff;
-            transition: all 0.2s ease;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #ffffff;
-            color: #000000;
-        }
-
-        /* Hover states for tool feel */
         .module-hover {
             transition: background-color 0.2s ease;
         }
         .module-hover:hover {
-            background-color: #111111;
+            background-color: #090909;
         }
 
-        /* Webkit scrollbar for sidebar */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -170,160 +136,472 @@
         ::-webkit-scrollbar-thumb {
             background: #333333;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #555555;
+        
+        .tab-content {
+            animation: consoleFade 0.3s steps(4);
+        }
+
+        @keyframes consoleFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
-<body class="antialiased font-body-md text-body-md relative overflow-hidden h-screen flex flex-col md:flex-row">
-<!-- Sidebar / Technical Console (1/3) -->
-<aside class="w-full md:w-1/3 lg:w-[400px] border-b md:border-b-0 md:border-r border-grid flex flex-col h-auto md:h-full overflow-y-auto bg-black shrink-0">
-<!-- Brand -->
-<div class="p-6 border-grid-b module-hover">
-<a class="font-label-caps text-label-caps font-bold tracking-widest text-white flex items-center gap-2 mb-2" href="/">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">robot_2</span>
+<body class="antialiased font-body-md text-sm relative overflow-x-hidden min-h-screen flex flex-col md:flex-row">
+
+    <!-- DESKTOP CONSOLE SIDEBAR -->
+    <aside class="w-full md:w-1/3 lg:w-[360px] border-b md:border-b-0 md:border-r border-grid flex flex-col h-auto md:h-screen overflow-y-auto bg-black shrink-0 hidden md:flex">
+        <!-- Brand -->
+        <div class="p-6 border-grid-b module-hover">
+            <a class="font-label-caps text-label-caps font-bold tracking-widest text-white flex items-center gap-2 mb-2" href="#" id="brandLink">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">robot_2</span>
                 f(i) INTELLIGENCE FACTORY
             </a>
-<p class="font-label-sm text-gray-400">SYS_ID: ACTIVE_INFERENCE_01</p>
-</div>
-<!-- Navigation -->
-<nav class="flex flex-col border-grid-b">
-<a class="font-label-caps text-label-caps px-6 py-4 border-grid-b text-gray-300 hover:text-white hover:bg-gray-900 transition-colors uppercase tracking-wider flex justify-between" href="#research">
-<span>[01] Research</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
-</a>
-<a class="font-label-caps text-label-caps px-6 py-4 border-grid-b text-gray-300 hover:text-white hover:bg-gray-900 transition-colors uppercase tracking-wider flex justify-between" href="#team">
-<span>[02] Team</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
-</a>
-<a class="font-label-caps text-label-caps px-6 py-4 border-grid-b text-gray-300 hover:text-white hover:bg-gray-900 transition-colors uppercase tracking-wider flex justify-between" href="#contact">
-<span>[03] Contact</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
-</a>
-<a class="font-label-caps text-label-caps px-6 py-4 text-white bg-gray-900 hover:bg-white hover:text-black transition-colors uppercase tracking-wider flex justify-between" href="#join">
-<span>[04] Join Protocol</span> <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</a>
-</nav>
-<!-- Deployment Section -->
-<div class="p-6 border-grid-b module-hover flex-1">
-<h4 class="font-label-caps text-label-caps uppercase tracking-wider mb-4 text-gray-500">Deployment Status</h4>
-<ul class="space-y-3 font-label-sm">
-<li class="flex items-center gap-3 text-gray-300">
-<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-<span>ENV_LAB_ALPHA (Online)</span>
-</li>
-<li class="flex items-center gap-3 text-gray-300">
-<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-<span>WAREHOUSE_7 (Active Data)</span>
-</li>
-<li class="flex items-center gap-3 text-gray-300">
-<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-<span>KITCHEN_SIM_BETA (Online)</span>
-</li>
-<li class="flex items-center gap-3 text-gray-300">
-<span class="w-2 h-2 rounded-full bg-yellow-500"></span>
-<span>EDGE_CASE_NODE_2 (Syncing)</span>
-</li>
-</ul>
-</div>
-<!-- Meta / Footer -->
-<div class="p-6 module-hover mt-auto">
-<p class="font-label-sm text-gray-500 mb-2">V. 2026.4.1 — SECURE CONNECTION</p>
-<div class="flex gap-4 font-label-sm text-gray-400">
-<a class="hover:text-white transition-colors" href="#">Privacy</a>
-<a class="hover:text-white transition-colors" href="#">Terms</a>
-</div>
-</div>
-</aside>
-<!-- Main Content (2/3) -->
-<main class="w-full md:flex-1 h-full overflow-y-auto bg-[#050505]">
-<div class="max-w-6xl mx-auto">
-<!-- Executive Summary Block -->
-<section class="border-grid-b p-margin-mobile md:p-margin-desktop relative module-hover">
-<div class="absolute top-0 right-0 p-4 border-l border-b border-grid text-gray-500 hidden md:block">
-<span class="font-label-caps text-label-caps uppercase tracking-wider">EXEC_SUMMARY</span>
-</div>
-<h1 class="font-display-lg text-display-lg text-white mb-6 max-w-4xl leading-tight">Human Intelligence <br>for Robots.</h1>
-<p class="font-body-lg text-body-lg text-gray-400 max-w-2xl mb-12">We build foundation models for physical autonomy — powered by the largest collection of human demonstration data on Earth, utilizing active inference paradigms.</p>
-<!-- Metrics Grid -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#333333] border-grid">
-<div class="bg-[#050505] p-6 text-center">
-<div class="font-display-lg text-3xl md:text-4xl text-white mb-2">10M+</div>
-<div class="font-label-caps text-gray-500">Episodes</div>
-</div>
-<div class="bg-[#050505] p-6 text-center">
-<div class="font-display-lg text-3xl md:text-4xl text-white mb-2">5k+</div>
-<div class="font-label-caps text-gray-500">Environments</div>
-</div>
-<div class="bg-[#050505] p-6 text-center">
-<div class="font-display-lg text-3xl md:text-4xl text-white mb-2">99.9%</div>
-<div class="font-label-caps text-gray-500">Fidelity</div>
-</div>
-<div class="bg-[#050505] p-6 text-center">
-<div class="font-display-lg text-3xl md:text-4xl text-white mb-2">24/7</div>
-<div class="font-label-caps text-gray-500">Data Flow</div>
-</div>
-</div>
-</section>
-<!-- Problem Statement (Technical Readout) -->
-<section class="border-grid-b p-margin-mobile md:p-margin-desktop module-hover">
-<div class="grid-12 w-full">
-<div class="col-span-4 md:col-span-5 md:border-r border-grid md:pr-12 pb-12 md:pb-0 flex flex-col justify-center">
-<span class="font-label-caps text-gray-500 mb-4 block">OBSERVATION_LOG:</span>
-<h2 class="font-headline-lg text-headline-lg text-white leading-tight">"Robotics breaks on diversity."</h2>
-</div>
-<div class="col-span-4 md:col-span-7 md:pl-12 flex flex-col justify-center">
-<p class="font-body-md text-gray-400 mb-6 font-mono leading-relaxed">&gt; Current robotic solutions are trained on narrow datasets in controlled environments. They fail the moment any variable changes — the object, the lighting, the surface, the grip angle.</p>
-<p class="font-body-md text-white font-medium font-mono leading-relaxed">&gt; The bottleneck is not hardware. It is data — specifically, diverse, high-fidelity, multi-modal human demonstration data that reflects how the real world actually behaves.</p>
-</div>
-</div>
-</section>
-<!-- Data Grid -->
-<section class="border-grid-b relative">
-<div class="grid-12 w-full border-grid-t">
-<div class="col-span-4 md:col-span-12 p-6 border-grid-b bg-[#111]">
-<h3 class="font-label-caps text-label-caps uppercase tracking-widest text-gray-400 flex items-center gap-2">
-<span class="w-1.5 h-1.5 bg-white rounded-full"></span>
-                            Live Data Feed (1× speed. Fully unscripted)
-                        </h3>
-</div>
-<!-- Video Grid -->
-<div class="col-span-4 md:col-span-6 border-grid-r border-grid-b aspect-video relative group overflow-hidden bg-black module-hover cursor-crosshair">
-<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60 group-hover:opacity-100 transition-all duration-300" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSdnniZOhYiR46_aManZYaja5xHr0ONRWTERjFCkHkwsoJNBsNi9S0NWzpTM91FT6fpxk_ZfDZu4EuCBkBUugiOTrKrTgYwar9HfWc3EICyO9t9XPKixiLkFwXi1DIENfdmzxe7rjZmEvWiOMnNJ6piI19K06rB4o0N7Lgu-k6VAUVQ22dSy1QogEvzZnp-DL3PeZmznNWW-j2zupf1n1TyIJ3EmDPoo1I9ictuG3JymMnp8OucAXoTXHYb5qUeDPFPVtPvlw5sE5A')"></div>
-<div class="absolute inset-0 border border-white/0 group-hover:border-white/20 transition-all z-10"></div>
-<div class="absolute top-4 right-4 bg-black/80 px-2 py-1 border border-gray-700">
-<span class="font-label-sm text-green-400">REC</span>
-</div>
-<div class="absolute bottom-4 left-4 bg-black/90 px-3 py-1 border border-gray-700 backdrop-blur-sm z-20">
-<span class="font-label-sm text-white uppercase tracking-wider font-mono">Teleoperator_Session.raw</span>
-</div>
-</div>
-<div class="col-span-4 md:col-span-6 border-grid-b aspect-video relative group overflow-hidden bg-black module-hover cursor-crosshair">
-<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60 group-hover:opacity-100 transition-all duration-300" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyfRgWC4CxPgwp2OnAJhmu98cHrgKznAeC6FPNgH5J-8iASbWrTOPCR_6q2HKtQkScCZD52kEf9xprmfYuyv1_LCd3dj96X2zxyXZtcmSDDfC0B6ofxdzLcSSRB1cR7Ngzpt7KyZMvnWZULMgM9xwRxZnRt0cRlKd7bn2DGmTCgYtt7Xn011VtlaaEVV5Y1AuEhXVK0eoTE6wq35PLzAi387Ai7hjdwV_10PHjKV4jVZrDbG8mlhvmicSWoBvV1IEVuBd_0OPnI2vz')"></div>
-<div class="absolute top-4 right-4 bg-black/80 px-2 py-1 border border-gray-700">
-<span class="font-label-sm text-green-400">REC</span>
-</div>
-<div class="absolute bottom-4 left-4 bg-black/90 px-3 py-1 border border-gray-700 backdrop-blur-sm z-20">
-<span class="font-label-sm text-white uppercase tracking-wider font-mono">Glove_Sensor_Capture.log</span>
-</div>
-</div>
-<div class="col-span-4 md:col-span-4 border-grid-r border-grid-b md:border-grid-b-0 aspect-square relative group overflow-hidden bg-black module-hover cursor-crosshair">
-<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60 group-hover:opacity-100 transition-all duration-300" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuZvn00SY6qtHpzSb7hFqt0Bnbg_eChpbRoC3JyIjux3j0zvf42tazuuBOa6lG7g_EaYdHTn6yQ1t4dvWWTdb0sg3gv64JF_-k8ZfNwszm4qn2Mos7Y8nRQ2dPsn3wTT2fykORwpTVKP0VZopx6sP9PE0jwP7ujU1GF0McHiIHVk9dDJ_iafUmCTBgU8XBDmvcTxUutZtmz9mkiJuM4P-Z3XKQSOBefSoO5PEDTcc5kVo6r-Kj3LS3LcYQDbod5YD0m0iIHOqMCkMW')"></div>
-<div class="absolute bottom-4 left-4 bg-black/90 px-3 py-1 border border-gray-700 backdrop-blur-sm z-20">
-<span class="font-label-sm text-white uppercase tracking-wider font-mono">Multi-Env_Task.dat</span>
-</div>
-</div>
-<div class="col-span-4 md:col-span-4 border-grid-r border-grid-b md:border-grid-b-0 aspect-square relative group overflow-hidden bg-black module-hover cursor-crosshair">
-<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60 group-hover:opacity-100 transition-all duration-300" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgCLAKGI8pQ-0_wRSz56IO3en28G0MqR3g0p43FIkKoLVR406GDV7tW3eJQELaUJYcjpP3SQnmO18QKrQYKTr6oxHX2uB885DaNCt3lG232b9xbQ8ddr2aDT5Lpg4kuW5XL4ne4e-WIbCjFuZ9XTMWxRhjN_FWHscjvVtIsMiYtptKaw74k8fSy1WTqpyy3XgGfgyqEzHH49s_6wmSwXfWvKscZ8THzck6qOc0w7cgFe747UVszm_Ba2n5XE91lz9cP9os5Ne0HQD5')"></div>
-<div class="absolute bottom-4 left-4 bg-black/90 px-3 py-1 border border-gray-700 backdrop-blur-sm z-20">
-<span class="font-label-sm text-white uppercase tracking-wider font-mono">Collection_Floor.sys</span>
-</div>
-</div>
-<div class="col-span-4 md:col-span-4 aspect-square relative group overflow-hidden bg-black module-hover cursor-crosshair">
-<div class="absolute inset-0 bg-cover bg-center grayscale opacity-60 group-hover:opacity-100 transition-all duration-300" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtEH5UYDlmPKVuTcBDSzDlMVsGHeptdSes9ixxxgAUZ2LVAfAMOIu-wSHesxqRdO13RleFQja86XdR6nKniS2o0bNHlBCsvOCKCiQ2DGE9-MMrOyVHfvD-krIwRmn4XRE7E9ka-p4wZwGURp2Q3cUWDiKv1FMfmuIdn4nfN5jAnZmticOR-2SB9QsXz5akPmjyJIUN2zKMmHLoMX1295jcqvhxrqm8fHj_SOmAeqdRf472WS99YQL91xJBInZPpFx5b0nwkqtAD6Ey')"></div>
-<div class="absolute bottom-4 left-4 bg-black/90 px-3 py-1 border border-gray-700 backdrop-blur-sm z-20">
-<span class="font-label-sm text-white uppercase tracking-wider font-mono">Edge_Case_Tgt.bin</span>
-</div>
-</div>
-</div>
-</section>
-</div>
-</main>
-</body></html>
+            <p class="font-label-sm text-gray-500">SYS_ID: ACTIVE_INFERENCE_02</p>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="flex flex-col border-grid-b">
+            <a class="nav-link-desktop font-label-caps text-label-caps px-6 py-4 border-grid-b text-white bg-[#111111] transition-colors uppercase tracking-wider flex justify-between cursor-pointer" data-target="section-home">
+                <span>[01] Home Console</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </a>
+            <a class="nav-link-desktop font-label-caps text-label-caps px-6 py-4 border-grid-b text-gray-400 hover:text-white hover:bg-gray-900 transition-colors uppercase tracking-wider flex justify-between cursor-pointer" data-target="section-blog">
+                <span>[02] Research Logs</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </a>
+            <a class="nav-link-desktop font-label-caps text-label-caps px-6 py-4 border-grid-b text-gray-400 hover:text-white hover:bg-gray-900 transition-colors uppercase tracking-wider flex justify-between cursor-pointer" data-target="section-team">
+                <span>[03] Swarm Roster</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </a>
+        </nav>
+        
+        <!-- Technical status details -->
+        <div class="p-6 border-grid-b module-hover flex-1">
+            <h4 class="font-label-caps text-label-caps uppercase tracking-wider mb-4 text-gray-500">System Logs</h4>
+            <ul class="space-y-3 font-label-sm">
+                <li class="flex items-center gap-3 text-gray-300">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span>ENV_LAB_ALPHA (Online)</span>
+                </li>
+                <li class="flex items-center gap-3 text-gray-300">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span>WAREHOUSE_7 (Active Data)</span>
+                </li>
+                <li class="flex items-center gap-3 text-gray-300">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span>KITCHEN_SIM_BETA (Online)</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Footer Meta -->
+        <div class="p-6 module-hover mt-auto">
+            <p class="font-label-sm text-gray-500 mb-2">V. 2026.4.2 — SECURE CONNECTION</p>
+            <div class="flex gap-4 font-label-sm text-gray-400">
+                <a class="hover:text-white transition-colors" href="#">Privacy</a>
+                <a class="hover:text-white transition-colors" href="#">Terms</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MOBILE STICKY NAVIGATION HEADER -->
+    <header class="md:hidden flex items-center justify-between px-6 h-12 bg-black border-b border-grid sticky top-0 z-50 w-full flex-shrink-0">
+        <div class="font-label-caps text-xs font-bold tracking-widest text-white" id="brandLinkMobile">f(i)</div>
+        <nav class="flex gap-4">
+            <a class="nav-link-mobile font-label-caps text-[10px] uppercase font-bold text-white border-b border-white pb-0.5" href="#" data-target="section-home">Home</a>
+            <a class="nav-link-mobile font-label-caps text-[10px] uppercase font-bold text-gray-500 pb-0.5" href="#" data-target="section-blog">Blog</a>
+            <a class="nav-link-mobile font-label-caps text-[10px] uppercase font-bold text-gray-500 pb-0.5" href="#" data-target="section-team">Team</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONSOLE WORKSPACE -->
+    <main class="w-full md:flex-1 h-screen overflow-y-auto bg-[#050505]">
+        <div class="max-w-6xl mx-auto flex flex-col min-h-full">
+            
+            <!-- SECTION 1: HOME PAGE -->
+            <div id="section-home" class="tab-content flex-grow">
+                <!-- Executive Summary Block with looping background -->
+                <section class="border-grid-b p-margin-mobile md:p-margin-desktop relative overflow-hidden min-h-[380px] flex flex-col justify-center">
+                    <!-- Low-opacity Background Video -->
+                    <div class="absolute inset-0 z-0">
+                        <video src="../videos/Intelligence Factory Launch Video V3 (1).mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-25 mix-blend-screen"></video>
+                        <div class="absolute inset-0 bg-black/60"></div>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <div class="absolute top-0 right-0 p-4 border-l border-b border-grid text-gray-500 hidden md:block">
+                            <span class="font-label-caps text-label-caps uppercase tracking-wider">SYS.EXEC // ACTIVE</span>
+                        </div>
+                        <h1 class="font-display-lg text-[44px] md:text-[56px] text-white mb-6 max-w-4xl leading-tight font-bold">Human Intelligence <br>for Robots.</h1>
+                        <p class="font-body-lg text-lg text-gray-300 max-w-2xl mb-12">We build foundation models for physical autonomy — powered by the largest collection of human demonstration data on Earth, utilizing active inference paradigms.</p>
+                        
+                        <!-- Metrics Grid -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#333333] border-grid">
+                            <div class="bg-[#050505] p-6 text-center">
+                                <div class="font-display-lg text-3xl text-white mb-2">10M+</div>
+                                <div class="font-label-caps text-gray-500">Episodes</div>
+                            </div>
+                            <div class="bg-[#050505] p-6 text-center">
+                                <div class="font-display-lg text-3xl text-white mb-2">5k+</div>
+                                <div class="font-label-caps text-gray-500">Environments</div>
+                            </div>
+                            <div class="bg-[#050505] p-6 text-center">
+                                <div class="font-display-lg text-3xl text-white mb-2">99.9%</div>
+                                <div class="font-label-caps text-gray-500">Fidelity</div>
+                            </div>
+                            <div class="bg-[#050505] p-6 text-center">
+                                <div class="font-display-lg text-3xl text-white mb-2">24/7</div>
+                                <div class="font-label-caps text-gray-500">Data Flow</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Problem Statement with looping video background -->
+                <section class="border-grid-b p-margin-mobile md:p-margin-desktop relative overflow-hidden">
+                    <!-- Low-opacity Background Video -->
+                    <div class="absolute inset-0 z-0">
+                        <video src="../videos/Autonomous 2X.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-15"></video>
+                        <div class="absolute inset-0 bg-black/70"></div>
+                    </div>
+                    
+                    <div class="grid-12 w-full relative z-10">
+                        <div class="col-span-4 md:col-span-5 md:border-r border-grid md:pr-12 pb-12 md:pb-0 flex flex-col justify-center">
+                            <span class="font-label-caps text-gray-500 mb-4 block">OBSERVATION_LOG:</span>
+                            <h2 class="font-headline-lg text-2xl text-white leading-tight font-bold">"Robotics breaks on diversity."</h2>
+                        </div>
+                        <div class="col-span-4 md:col-span-7 md:pl-12 flex flex-col justify-center font-mono">
+                            <p class="font-body-md text-gray-400 mb-6 leading-relaxed">&gt; Current robotic solutions are trained on narrow datasets in controlled environments. They fail the moment any variable changes — the object, the lighting, the surface, the grip angle.</p>
+                            <p class="font-body-md text-white font-medium leading-relaxed">&gt; The bottleneck is data — specifically, diverse, high-fidelity human demonstration data that reflects how the real world behaves.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Single Active Telemetry Stepper Card (Optimized video placement) -->
+                <section class="border-grid-b">
+                    <div class="grid-12 w-full border-grid-t">
+                        <!-- Module Header -->
+                        <div class="col-span-4 md:col-span-12 p-6 border-grid-b bg-[#111111] flex justify-between items-center">
+                            <h3 class="font-label-caps text-label-caps uppercase tracking-widest text-gray-400 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                                Live System Capture Telemetry
+                            </h3>
+                            <span class="font-label-caps text-xs text-green-400 animate-pulse">[STABLE]</span>
+                        </div>
+                        
+                        <!-- Left Option Steppers (Logs) -->
+                        <div class="col-span-4 md:col-span-4 border-grid-r border-grid-b md:border-grid-b-0 flex flex-col">
+                            <div class="p-4 border-grid-b bg-black/40 font-label-caps text-[10px] text-gray-500 tracking-wider">
+                                TELEMETRY_NODES
+                            </div>
+                            <ul class="flex flex-col flex-grow divide-y divide-outline-variant/20 font-mono">
+                                <li class="p-5 hover:bg-white/5 cursor-pointer transition-colors duration-150 flex flex-col bg-white/5" data-seq="01">
+                                    <span class="text-xs text-white font-bold">[NODE_01: TELEOPERATION]</span>
+                                    <span class="text-[10px] text-gray-500 mt-1">Finger tip kinetics and grip forces</span>
+                                </li>
+                                <li class="p-5 hover:bg-white/5 cursor-pointer transition-colors duration-150 flex flex-col" data-seq="02">
+                                    <span class="text-xs text-gray-400">[NODE_02: SENSOR_MAP]</span>
+                                    <span class="text-[10px] text-gray-500 mt-1">Haptic feedback gloving calibration</span>
+                                </li>
+                                <li class="p-5 hover:bg-white/5 cursor-pointer transition-colors duration-150 flex flex-col" data-seq="03">
+                                    <span class="text-xs text-gray-400">[NODE_03: SIMULATION]</span>
+                                    <span class="text-[10px] text-gray-500 mt-1">Environmental workspace validation</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Right Viewport Monitor (Displays active loop) -->
+                        <div class="col-span-4 md:col-span-8 aspect-video relative overflow-hidden bg-black flex items-center justify-center">
+                            <video id="sequenceVideo" src="../videos/Finger Tip Recording.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover grayscale opacity-70"></video>
+                            
+                            <!-- Overlay status indicators -->
+                            <div class="absolute top-4 right-4 bg-black/85 px-2 py-1 border border-gray-800 z-10 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                <span class="font-label-sm text-[10px] text-gray-400 uppercase tracking-widest font-mono">REC_MONITOR</span>
+                            </div>
+                            
+                            <div class="absolute bottom-4 left-4 right-4 bg-black/90 p-4 border border-gray-800 backdrop-blur-sm z-10 flex flex-col gap-1 max-w-sm">
+                                <span class="font-label-sm text-white uppercase tracking-wider font-mono text-[10px] border-b border-white/10 pb-1" id="seqMonitorTitle">NODE_01: TELEOPERATION SESSION</span>
+                                <span class="text-[10px] text-gray-400 font-mono" id="seqMonitorDesc">Tactile capture data streaming at 100Hz from custom teleoperating controller.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SECTION 2: BLOG PAGE -->
+            <div id="section-blog" class="tab-content hidden flex-grow">
+                <!-- Featured log visual layout -->
+                <section class="border-grid-b p-margin-mobile md:p-margin-desktop module-hover">
+                    <div class="grid-12 gap-8 items-center">
+                        <div class="col-span-4 md:col-span-5 flex flex-col justify-between h-full">
+                            <div>
+                                <span class="font-label-caps text-xs text-gray-500 font-bold block mb-2">JUNE 28, 2026 // RESEARCH</span>
+                                <h2 class="font-headline-lg text-2xl text-white font-bold leading-tight mb-4">
+                                    Scale-Invariant Learning for Five-Finger Manipulation
+                                </h2>
+                                <p class="text-xs text-gray-400 font-mono leading-relaxed mb-6">
+                                    Training robotic systems to achieve human-level dexterity requires tactile and visual alignment. In this post, we discuss our latest research in transferring multi-modal demonstration datasets directly to physical hand models without simulated domains.
+                                </p>
+                            </div>
+                            <div>
+                                <button class="font-label-caps text-xs border border-white px-4 py-2 hover:bg-white hover:text-black transition-all">
+                                    READ_FULL_LOG
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-4 md:col-span-7 h-[240px] border border-grid overflow-hidden relative bg-black">
+                            <video src="../videos/Four2 (Online-Video-Cutter.Com) (1).mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-70"></video>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Post Roll -->
+                <section class="grid-12 border-grid-b bg-[#333333] gap-px">
+                    <article class="col-span-4 md:col-span-4 bg-[#050505] p-6 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-label-caps text-[9px] text-gray-500 font-bold">MAY 14, 2026</span>
+                            <h3 class="font-headline-md text-base text-white font-semibold mt-1 mb-2 hover:underline cursor-pointer">
+                                The Teleoperation Bottleneck: Why Simulation Alone Fails
+                            </h3>
+                            <p class="text-xs text-gray-400 font-mono leading-relaxed">
+                                Exploring how physical domain shifts break reinforcement models trained purely inside virtual simulator environments.
+                            </p>
+                        </div>
+                        <div class="border-t border-grid pt-3 mt-4 flex justify-between items-center text-[10px] font-label-caps text-gray-400">
+                            <span>#SIMULATION</span>
+                            <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+                        </div>
+                    </article>
+
+                    <article class="col-span-4 md:col-span-4 bg-[#050505] p-6 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-label-caps text-[9px] text-gray-500 font-bold">APRIL 29, 2026</span>
+                            <h3 class="font-headline-md text-base text-white font-semibold mt-1 mb-2 hover:underline cursor-pointer">
+                                Designing Custom Haptics for Zero-Shot Grasp Transfer
+                            </h3>
+                            <p class="text-xs text-gray-400 font-mono leading-relaxed">
+                                A deep dive into custom glove actuators, recording contact sensors at 5-DOF, and aligning grip profiles dynamically.
+                            </p>
+                        </div>
+                        <div class="border-t border-grid pt-3 mt-4 flex justify-between items-center text-[10px] font-label-caps text-gray-400">
+                            <span>#HARDWARE</span>
+                            <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+                        </div>
+                    </article>
+
+                    <article class="col-span-4 md:col-span-4 bg-[#050505] p-6 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-label-caps text-[9px] text-gray-500 font-bold">MARCH 12, 2026</span>
+                            <h3 class="font-headline-md text-base text-white font-semibold mt-1 mb-2 hover:underline cursor-pointer">
+                                Real-time Edge Inference on Low-Power Manipulators
+                            </h3>
+                            <p class="text-xs text-gray-400 font-mono leading-relaxed">
+                                Optimization profiles for deploying unified transformer layers directly onto local robotic limbs without server latency.
+                            </p>
+                        </div>
+                        <div class="border-t border-grid pt-3 mt-4 flex justify-between items-center text-[10px] font-label-caps text-gray-400">
+                            <span>#INFERENCE</span>
+                            <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <!-- SECTION 3: TEAM PAGE -->
+            <div id="section-team" class="tab-content hidden flex-grow">
+                <!-- Roster header -->
+                <section class="border-grid-b p-margin-mobile md:p-margin-desktop module-hover">
+                    <span class="font-label-caps text-gray-500 block mb-2">SYSTEM_COORDINATES:</span>
+                    <h2 class="font-display-lg text-2xl text-white font-bold leading-tight">Core Teleoperation Specialists</h2>
+                </section>
+
+                <!-- Cards grid -->
+                <section class="grid-12 border-grid-b bg-[#333333] gap-px">
+                    <!-- Elena -->
+                    <div class="col-span-4 md:col-span-3 bg-[#050505] p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-grid overflow-hidden mb-3 bg-black">
+                                <video src="../videos/Img 1930.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-70"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-white font-semibold leading-tight">Dr. Elena Vance</h4>
+                            <span class="font-label-caps text-[9px] text-gray-500 font-bold uppercase mt-0.5 inline-block">Lead AI Scientist</span>
+                        </div>
+                        <div class="border-t border-grid pt-2 mt-4 text-[8px] font-label-caps text-gray-600 flex justify-between">
+                            <span>ID: Vance_E</span>
+                            <span>STATUS: ACTIVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Marcus -->
+                    <div class="col-span-4 md:col-span-3 bg-[#050505] p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-grid overflow-hidden mb-3 bg-black">
+                                <video src="../videos/Img 1941.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-70"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-white font-semibold leading-tight">Marcus Thorne</h4>
+                            <span class="font-label-caps text-[8px] text-gray-500 font-bold uppercase mt-0.5 inline-block">Hardware Architect</span>
+                        </div>
+                        <div class="border-t border-grid pt-2 mt-4 text-[8px] font-label-caps text-gray-600 flex justify-between">
+                            <span>ID: Thorne_M</span>
+                            <span>STATUS: SF_NODE</span>
+                        </div>
+                    </div>
+
+                    <!-- Kenji -->
+                    <div class="col-span-4 md:col-span-3 bg-[#050505] p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-grid overflow-hidden mb-3 bg-black">
+                                <video src="../videos/Finger Tip Recording.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-70"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-white font-semibold leading-tight">Kenji Sato</h4>
+                            <span class="font-label-caps text-[8px] text-gray-500 font-bold uppercase mt-0.5 inline-block">Glove Calibration Lead</span>
+                        </div>
+                        <div class="border-t border-grid pt-2 mt-4 text-[8px] font-label-caps text-gray-600 flex justify-between">
+                            <span>ID: Sato_K</span>
+                            <span>STATUS: FIELD_ACT</span>
+                        </div>
+                    </div>
+
+                    <!-- Sarah -->
+                    <div class="col-span-4 md:col-span-3 bg-[#050505] p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-grid overflow-hidden mb-3 bg-black">
+                                <video src="../videos/Cleaning Demo.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-70"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-white font-semibold leading-tight">Sarah Chen</h4>
+                            <span class="font-label-caps text-[8px] text-gray-500 font-bold uppercase mt-0.5 inline-block">Operations Coordinator</span>
+                        </div>
+                        <div class="border-t border-grid pt-2 mt-4 text-[8px] font-label-caps text-gray-600 flex justify-between">
+                            <span>ID: Chen_S</span>
+                            <span>STATUS: ACTIVE</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Main Footer block -->
+            <footer class="w-full border-grid-t mt-auto grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-black flex-shrink-0">
+                <div>
+                    <span class="font-label-caps text-gray-500 block mb-1">© 2026 f(i) Systems</span>
+                    <span class="font-label-sm text-gray-600">SYS.VER.4.2</span>
+                </div>
+                <div class="flex gap-4 font-label-sm text-gray-400 justify-end md:col-span-3">
+                    <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+                    <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Tab selection script & Interactive steppers -->
+    <script>
+        // TAB NAV SWAPPER
+        const navLinksDesktop = document.querySelectorAll('.nav-link-desktop');
+        const navLinksMobile = document.querySelectorAll('.nav-link-mobile');
+        const sections = document.querySelectorAll('.tab-content');
+
+        function switchTab(targetId) {
+            // Update desktop active links
+            navLinksDesktop.forEach(link => {
+                const isTarget = link.getAttribute('data-target') === targetId;
+                if (isTarget) {
+                    link.className = "nav-link-desktop font-label-caps text-label-caps px-6 py-4 border-grid-b text-white bg-[#111111] transition-colors uppercase tracking-wider flex justify-between cursor-pointer";
+                } else {
+                    link.className = "nav-link-desktop font-label-caps text-label-caps px-6 py-4 border-grid-b text-gray-400 hover:text-white hover:bg-gray-900 transition-colors uppercase tracking-wider flex justify-between cursor-pointer";
+                }
+            });
+
+            // Update mobile active links
+            navLinksMobile.forEach(link => {
+                const isTarget = link.getAttribute('data-target') === targetId;
+                if (isTarget) {
+                    link.className = "nav-link-mobile font-label-caps text-[10px] uppercase font-bold text-white border-b border-white pb-0.5";
+                } else {
+                    link.className = "nav-link-mobile font-label-caps text-[10px] uppercase font-bold text-gray-500 pb-0.5";
+                }
+            });
+
+            // Toggle active tabs
+            sections.forEach(sec => {
+                if (sec.id === targetId) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+        }
+
+        navLinksDesktop.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(link.getAttribute('data-target'));
+            });
+        });
+
+        navLinksMobile.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(link.getAttribute('data-target'));
+            });
+        });
+
+        const resetHome = (e) => {
+            e.preventDefault();
+            switchTab('section-home');
+        };
+        document.getElementById('brandLink').addEventListener('click', resetHome);
+        document.getElementById('brandLinkMobile').addEventListener('click', resetHome);
+
+        // INTERACTIVE TELEMETRY NODES
+        const nodeItems = document.querySelectorAll('[data-seq]');
+        const seqVideo = document.getElementById('sequenceVideo');
+        const seqMonitorTitle = document.getElementById('seqMonitorTitle');
+        const seqMonitorDesc = document.getElementById('seqMonitorDesc');
+
+        const telemetryData = {
+            '01': {
+                title: 'NODE_01: TELEOPERATION SESSION',
+                desc: 'Tactile capture data streaming at 100Hz from custom teleoperating controller.',
+                video: '../videos/Finger Tip Recording.mp4'
+            },
+            '02': {
+                title: 'NODE_02: SENSOR CALIBRATION',
+                desc: 'Tactile pressure feedback and active haptic hand mapping calibration feed.',
+                video: '../videos/Cleaning Demo.mp4'
+            },
+            '03': {
+                title: 'NODE_03: SIMULATION VERIFICATION',
+                desc: 'Zero-shot policy performance verification across virtual test environments.',
+                video: '../videos/Initial Grocery Demo.mp4'
+            }
+        };
+
+        nodeItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const seq = item.getAttribute('data-seq');
+                
+                // Toggle active style classes
+                nodeItems.forEach(ni => {
+                    ni.className = "p-5 hover:bg-white/5 cursor-pointer transition-colors duration-150 flex flex-col";
+                    const spanNode = ni.querySelector('span:first-child');
+                    if (spanNode) spanNode.className = "text-xs text-gray-400";
+                });
+                
+                item.className = "p-5 hover:bg-white/5 cursor-pointer transition-colors duration-150 flex flex-col bg-white/5";
+                const spanNode = item.querySelector('span:first-child');
+                if (spanNode) spanNode.className = "text-xs text-white font-bold";
+
+                // Update active monitoring card
+                const data = telemetryData[seq];
+                if (data) {
+                    seqVideo.src = data.video;
+                    seqMonitorTitle.innerText = data.title;
+                    seqMonitorDesc.innerText = data.desc;
+                    seqVideo.load();
+                    seqVideo.play();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

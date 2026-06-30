@@ -1,12 +1,18 @@
-<!DOCTYPE html><html class="light" lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>f(i) - Intelligence Factory - Project Schematic</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>f(i) - Intelligence Factory - Project Schematic</title>
+    
+    <!-- Tailwind CSS with Forms and Container Queries -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Symbols Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -34,6 +40,7 @@
                         "inverse-primary": "#c6c6c6",
                         "surface-dim": "#dadada",
                         "on-tertiary-fixed-variant": "#454746",
+                        "on-secondary-fixed-variant": "#464747",
                         "tertiary-fixed": "#e2e3e1",
                         "inverse-on-surface": "#f0f1f1",
                         "on-tertiary": "#ffffff",
@@ -52,7 +59,6 @@
                         "on-surface": "#1a1c1c",
                         "tertiary-container": "#1a1c1b",
                         "on-secondary": "#ffffff",
-                        "on-secondary-fixed-variant": "#464747",
                         "on-error-container": "#93000a",
                         "surface-variant": "#e2e2e2",
                         "surface-container-lowest": "#ffffff",
@@ -95,134 +101,379 @@
             }
         }
     </script>
-<style>
+    <style>
         body {
             background-color: theme('colors.background');
             background-image: linear-gradient(theme('colors.surface-variant') 1px, transparent 1px),
                               linear-gradient(90deg, theme('colors.surface-variant') 1px, transparent 1px);
             background-size: 20px 20px;
         }
+        
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-content {
+            animation: schematicFade 0.35s ease-out;
+        }
+
+        @keyframes schematicFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="text-on-background min-h-screen flex flex-col">
-<!-- TopAppBar -->
-<header class="bg-background/80 backdrop-blur-md dark:bg-background/80 text-primary dark:text-on-primary-fixed font-headline-md text-headline-md font-label-sm text-label-sm fixed top-0 right-0 w-[calc(100%-280px)] z-50 border-b border-outline-variant dark:border-on-primary-container flex justify-between items-center h-16 px-margin-mobile w-full">
-<div class="font-label-caps text-label-caps font-bold tracking-widest text-primary">f(i) Intelligence Factory</div>
-<nav class="hidden md:flex gap-8">
-<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-opacity hover:opacity-70" href="#">Research</a>
-<a class="text-primary dark:text-on-primary-fixed font-medium" href="#">Systems</a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-opacity hover:opacity-70" href="#">Safety</a>
-</nav>
-<div class="flex items-center gap-4">
-<span class="material-symbols-outlined hover:opacity-70 transition-opacity cursor-pointer">settings_input_component</span>
-<button class="font-label-caps text-label-caps px-4 py-2 border border-primary hover:bg-primary hover:text-on-primary transition-colors">Join Team</button>
-</div>
-</header>
-<!-- SideNavBar -->
-<nav class="bg-background dark:bg-background text-primary dark:text-on-primary-fixed font-headline-md text-headline-md font-body-md text-body-md font-label-caps text-label-caps fixed h-screen w-[280px] left-0 top-0 border-r border-outline-variant dark:border-on-primary-container flex flex-col h-full p-margin-mobile z-50">
-<div class="mb-12">
-<div class="font-display-lg text-display-lg text-primary dark:text-on-primary-fixed tracking-tighter mb-2">f(i)</div>
-<div class="font-label-caps text-label-caps text-on-surface-variant">Intelligence Factory</div>
-</div>
-<div class="flex flex-col gap-4 flex-grow">
-<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant" href="#">
-<span class="material-symbols-outlined">arrow_right_alt</span>
-<span class="font-label-caps text-label-caps">Index</span>
-</a>
-<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant" href="#">
-<span class="material-symbols-outlined">article</span>
-<span class="font-label-caps text-label-caps">Blog</span>
-</a>
-<a class="flex items-center gap-3 text-primary dark:text-on-primary-fixed font-bold border-b border-primary p-2 opacity-80 scale-[0.99] transition-all bg-surface-container-low" href="#">
-<span class="material-symbols-outlined">info</span>
-<span class="font-label-caps text-label-caps">About</span>
-</a>
-<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant" href="#">
-<span class="material-symbols-outlined">work</span>
-<span class="font-label-caps text-label-caps">Careers</span>
-</a>
-<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant" href="#">
-<span class="material-symbols-outlined">mail</span>
-<span class="font-label-caps text-label-caps">Contact</span>
-</a>
-</div>
-<div class="mt-auto pt-8 border-t border-outline-variant">
-<button class="w-full mb-6 font-label-caps text-label-caps bg-primary text-on-primary py-3 hover:bg-surface-tint transition-colors border border-primary">Learn More</button>
-<div class="flex gap-4">
-<a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">play_circle</span></a>
-<a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">share</span></a>
-<a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">close</span></a>
-</div>
-</div>
-</nav>
-<!-- Main Content Canvas -->
-<main class="ml-[280px] pt-16 flex-grow p-margin-desktop">
-<div class="max-w-max-width mx-auto">
-<div class="mb-12 border-b border-outline-variant pb-8">
-<h1 class="font-display-lg text-display-lg text-primary mb-4">Project Alpha Schematic</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Detailed technical overview and operational metrics for the current deployment cycle. High-density data representation.</p>
-</div>
-<!-- Bento Grid Layout -->
-<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter bg-outline-variant p-gutter border border-outline-variant">
-<!-- Metrics Module 1 -->
-<div class="md:col-span-4 bg-background p-6">
-<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">01 / SYSTEM STATUS</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-2">99.98%</div>
-<div class="font-body-md text-body-md text-on-surface-variant">Uptime across core nodes over the last 72 hours.</div>
-</div>
-<!-- Metrics Module 2 -->
-<div class="md:col-span-4 bg-background p-6">
-<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">02 / LATENCY</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-2">12ms</div>
-<div class="font-body-md text-body-md text-on-surface-variant">Average round-trip time for telemetry data.</div>
-</div>
-<!-- Metrics Module 3 -->
-<div class="md:col-span-4 bg-background p-6">
-<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">03 / ACTIVE NODES</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-2">4,096</div>
-<div class="font-body-md text-body-md text-on-surface-variant">Distributed processing units currently online.</div>
-</div>
-<!-- Technical Diagram Module -->
-<div class="md:col-span-8 bg-background p-6 h-96 relative">
-<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 absolute top-6 left-6 z-10 bg-background px-2">04 / ARCHITECTURE</h3>
-<div class="w-full h-full bg-cover bg-center border border-outline-variant" data-alt="A highly detailed blueprint-style schematic of a complex robotic control system, white lines on a dark background, showcasing precise geometric forms and technical annotations." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrwONclZNToyPf_WEWRZOKBAgey31T0CMBfXf1Qwz6F7eHuyZwV_BHOwtmli6zUvZQwJ5R7Wac7jBN7diMRmJG_1qX_hinJ_2ebo4ysP33NeGNN7aEgyDYLAWE--0b9p_LiStbaiAdibuQJ2-SaiDp0L5kO1803_z8-3MlzcotKap2RTVpatNlyo5ay9sl-NPgfjltrLShFOmptTkNMXrha7bBOEh2uFYGf_kNw25bF5omF2mlOXu7RLofVvP-DVhfzwzGIY_zdBCz')"></div>
-</div>
-<!-- Operations Dashboard (Combined Deployment & Method) -->
-<div class="md:col-span-4 bg-primary text-on-primary p-6">
-<h3 class="font-label-caps text-label-caps text-on-primary-container mb-6 border-b border-on-primary-container pb-2">05 / OPERATIONS CONTROL</h3>
-<div class="mb-8">
-<h4 class="font-label-caps text-label-caps mb-2 text-primary-fixed">DEPLOYMENT V.2.4</h4>
-<ul class="font-label-sm text-label-sm space-y-2">
-<li class="flex justify-between border-b border-on-primary-container pb-1"><span>Target:</span> <span>US-EAST-1</span></li>
-<li class="flex justify-between border-b border-on-primary-container pb-1"><span>Protocol:</span> <span>TCP/IP over Fiber</span></li>
-<li class="flex justify-between border-b border-on-primary-container pb-1"><span>Status:</span> <span class="text-secondary-fixed">EXECUTING</span></li>
-</ul>
-</div>
-<div>
-<h4 class="font-label-caps text-label-caps mb-2 text-primary-fixed">METHODOLOGY</h4>
-<p class="font-body-md text-body-md text-on-primary-container mb-4">Recursive optimization using swarm intelligence models. Nodes self-correct based on local telemetry aggregates.</p>
-<button class="w-full border border-on-primary text-on-primary py-2 font-label-caps text-label-caps hover:bg-on-primary hover:text-primary transition-colors">INITIATE OVERRIDE</button>
-</div>
-</div>
-</div>
-</div>
-</main>
-<!-- Footer -->
-<footer class="bg-background dark:bg-background text-on-surface-variant dark:text-on-tertiary-container font-body-md text-body-md font-label-sm text-label-sm w-full border-t border-outline-variant mt-auto grid grid-cols-1 md:grid-cols-4 gap-8 p-margin-mobile max-w-max-width mx-auto ml-[280px]">
-<div>
-<div class="font-label-caps text-label-caps text-primary mb-4">f(i)</div>
-<p class="text-label-sm">© 2024 Intelligence Factory. Human Intelligence for Robots. All rights reserved.</p>
-</div>
-<div class="flex flex-col gap-2">
-<a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Privacy Policy</a>
-<a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Terms of Service</a>
-</div>
-<div class="flex flex-col gap-2">
-<a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Security</a>
-<a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Status</a>
-</div>
-<div class="flex items-start justify-end">
-<span class="material-symbols-outlined text-primary">settings</span>
-</div>
-</footer>
-</body></html>
+
+    <!-- DESKTOP TOP HEADER -->
+    <header class="hidden md:flex bg-background/80 backdrop-blur-md text-primary font-headline-md text-headline-md fixed top-0 right-0 w-[calc(100%-280px)] z-40 border-b border-outline-variant flex justify-between items-center h-16 px-margin-mobile">
+        <div class="font-label-caps text-label-caps font-bold tracking-widest text-primary">f(i) Intelligence Factory</div>
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined hover:opacity-70 transition-opacity cursor-pointer">settings_input_component</span>
+            <button class="font-label-caps text-label-caps px-4 py-2 border border-primary hover:bg-primary hover:text-on-primary transition-colors text-xs">Join Team</button>
+        </div>
+    </header>
+
+    <!-- MOBILE TOP HEADER BAR -->
+    <header class="md:hidden flex items-center justify-between px-6 h-14 bg-background border-b border-outline-variant sticky top-0 z-50 w-full">
+        <div class="font-display-lg text-2xl font-bold tracking-tighter" id="brandLinkMobile">f(i)</div>
+        <nav class="flex gap-4">
+            <a class="nav-link-mobile font-label-caps text-xs text-primary border-b border-primary pb-0.5" href="#" data-target="section-home">Home</a>
+            <a class="nav-link-mobile font-label-caps text-xs text-secondary pb-0.5" href="#" data-target="section-blog">Blog</a>
+            <a class="nav-link-mobile font-label-caps text-xs text-secondary pb-0.5" href="#" data-target="section-team">Team</a>
+        </nav>
+    </header>
+
+    <!-- DESKTOP LEFT SIDEBAR NAVIGATION -->
+    <nav class="bg-background text-primary fixed h-screen w-[280px] left-0 top-0 border-r border-outline-variant flex flex-col h-full p-margin-mobile z-50 hidden md:flex">
+        <div class="mb-12">
+            <div class="font-display-lg text-display-lg text-primary tracking-tighter mb-2" id="brandLink">f(i)</div>
+            <div class="font-label-caps text-label-caps text-on-surface-variant">Intelligence Factory</div>
+        </div>
+        
+        <div class="flex flex-col gap-3 flex-grow">
+            <a class="nav-link-desktop flex items-center gap-3 text-primary font-bold border-b border-primary p-2 bg-surface-container-low" href="#" data-target="section-home">
+                <span class="material-symbols-outlined">arrow_right_alt</span>
+                <span class="font-label-caps text-label-caps">Home</span>
+            </a>
+            <a class="nav-link-desktop flex items-center gap-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant" href="#" data-target="section-blog">
+                <span class="material-symbols-outlined">article</span>
+                <span class="font-label-caps text-label-caps">Blog</span>
+            </a>
+            <a class="nav-link-desktop flex items-center gap-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant" href="#" data-target="section-team">
+                <span class="material-symbols-outlined">groups</span>
+                <span class="font-label-caps text-label-caps">Team</span>
+            </a>
+        </div>
+        
+        <div class="mt-auto pt-8 border-t border-outline-variant">
+            <button class="w-full mb-6 font-label-caps text-label-caps bg-primary text-on-primary py-3 hover:bg-surface-tint transition-colors border border-primary">Learn More</button>
+            <div class="flex gap-4">
+                <a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+                <a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">share</span></a>
+                <a class="text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined">close</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN TEMPLATE CONTENT WORKSPACE -->
+    <main class="w-full md:w-[calc(100%-280px)] md:ml-[280px] pt-4 md:pt-20 flex-grow p-4 md:p-margin-desktop">
+        <div class="max-w-max-width mx-auto">
+            
+            <!-- SECTION 1: HOME TAB -->
+            <div id="section-home" class="tab-content">
+                <div class="mb-12 border-b border-outline-variant pb-8">
+                    <h1 class="font-display-lg text-[44px] md:text-[56px] text-primary mb-4 font-semibold leading-tight">Project Alpha Schematic</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Detailed technical overview and operational metrics for the current physical autonomy deployment cycles. High-density data representation.</p>
+                </div>
+                
+                <!-- Bento Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter bg-outline-variant p-gutter border border-outline-variant">
+                    <!-- Metrics Card 1 -->
+                    <div class="md:col-span-4 bg-background p-6">
+                        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">01 / SYSTEM STATUS</h3>
+                        <div class="font-headline-lg text-3xl font-bold text-primary mb-2">99.98%</div>
+                        <div class="font-body-md text-xs text-on-surface-variant">Uptime across core nodes over the last 72 hours.</div>
+                    </div>
+                    <!-- Metrics Card 2 -->
+                    <div class="md:col-span-4 bg-background p-6">
+                        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">02 / LATENCY</h3>
+                        <div class="font-headline-lg text-3xl font-bold text-primary mb-2">12ms</div>
+                        <div class="font-body-md text-xs text-on-surface-variant">Average round-trip time for telemetry data.</div>
+                    </div>
+                    <!-- Metrics Card 3 -->
+                    <div class="md:col-span-4 bg-background p-6">
+                        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">03 / ACTIVE NODES</h3>
+                        <div class="font-headline-lg text-3xl font-bold text-primary mb-2">4,096</div>
+                        <div class="font-body-md text-xs text-on-surface-variant">Distributed processing units currently online.</div>
+                    </div>
+                    
+                    <!-- Large Architecture Video Schematic -->
+                    <div class="md:col-span-8 bg-background p-6 h-96 relative">
+                        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 absolute top-6 left-6 z-10 bg-background px-2 border border-outline-variant">04 / ARCHITECTURE SYSTEM</h3>
+                        <div class="w-full h-full border border-outline-variant relative overflow-hidden bg-black">
+                            <video src="../videos/Intelligence Factory Launch Video V3 (1).mp4" autoplay loop muted playsinline class="w-full h-full object-cover opacity-60"></video>
+                        </div>
+                    </div>
+                    
+                    <!-- Dark Operations Control feed -->
+                    <div class="md:col-span-4 bg-primary text-on-primary p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-label-caps text-label-caps text-on-primary-container mb-6 border-b border-on-primary-container pb-2">05 / OPERATIONS CONTROL</h3>
+                            <div class="mb-6">
+                                <h4 class="font-label-caps text-[10px] mb-2 text-primary-fixed">TELEMETRY LOOP</h4>
+                                <ul class="font-label-sm text-[10px] space-y-1.5 opacity-80">
+                                    <li class="flex justify-between border-b border-on-primary-container/20 pb-0.5"><span>Target:</span> <span>US-EAST-1</span></li>
+                                    <li class="flex justify-between border-b border-on-primary-container/20 pb-0.5"><span>Protocol:</span> <span>TCP/IP Swarm</span></li>
+                                    <li class="flex justify-between border-b border-on-primary-container/20 pb-0.5"><span>Status:</span> <span class="text-secondary-fixed">EXECUTING</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Looping video of hand operation -->
+                        <div class="w-full h-[120px] border border-on-primary-container/30 overflow-hidden relative bg-black mb-4">
+                            <video src="../videos/Autonomous 2X.mp4" autoplay loop muted playsinline class="w-full h-full object-cover opacity-65"></video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: BLOG TAB -->
+            <div id="section-blog" class="tab-content hidden">
+                <div class="mb-12 border-b border-outline-variant pb-8">
+                    <h1 class="font-display-lg text-[44px] md:text-[56px] text-primary mb-4 font-semibold leading-tight">Research & Publications</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"> Swarm teleoperation data modeling and dexterity transfer. High-density updates.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter bg-outline-variant p-gutter border border-outline-variant">
+                    <!-- Featured post block -->
+                    <div class="md:col-span-8 bg-background p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 border-b border-outline-variant pb-2">FEATURED ARTICLES</h3>
+                            <span class="font-label-caps text-[9px] text-slate-500 font-bold">JUNE 28, 2026 • 12 MIN READ</span>
+                            <h2 class="font-headline-md text-2xl font-bold mt-1 mb-4 leading-tight">
+                                Scale-Invariant Learning for Five-Finger Manipulation
+                            </h2>
+                            <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">
+                                Training robotic systems to achieve human-level dexterity requires tactile and visual alignment. In this post, we discuss our latest research in transferring multi-modal demonstration datasets directly to physical hand models without simulated domains.
+                            </p>
+                        </div>
+                        <div class="mt-6">
+                            <a class="border border-primary bg-primary text-on-primary hover:bg-transparent hover:text-primary px-4 py-2 font-label-caps text-xs tracking-wider inline-flex items-center transition-colors" href="#">
+                                Read Research <span class="material-symbols-outlined ml-2 text-xs">arrow_right_alt</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Featured Video panel -->
+                    <div class="md:col-span-4 bg-background p-6 h-[340px] relative">
+                        <div class="w-full h-full border border-outline-variant relative overflow-hidden bg-black">
+                            <video src="../videos/Four2 (Online-Video-Cutter.Com) (1).mp4" autoplay loop muted playsinline class="w-full h-full object-cover opacity-60"></video>
+                        </div>
+                    </div>
+
+                    <!-- Blog Card 1 -->
+                    <div class="md:col-span-4 bg-background p-6 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-label-caps text-[9px] text-slate-500 font-bold">MAY 14, 2026</span>
+                            <h3 class="font-headline-md text-base text-primary font-semibold mt-1 mb-2 hover:underline cursor-pointer">
+                                The Teleoperation Bottleneck: Why Simulation Alone Fails
+                            </h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">
+                                Exploring how physical domain shifts break reinforcement models trained purely inside virtual simulator environments.
+                            </p>
+                        </div>
+                        <div class="border-t border-outline-variant pt-3 mt-4 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+                            <span>#SIMULATION</span>
+                            <span class="material-symbols-outlined text-xs">arrow_right_alt</span>
+                        </div>
+                    </div>
+
+                    <!-- Blog Card 2 -->
+                    <div class="md:col-span-4 bg-background p-6 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-label-caps text-[9px] text-slate-500 font-bold">APRIL 29, 2026</span>
+                            <h3 class="font-headline-md text-base text-primary font-semibold mt-1 mb-2 hover:underline cursor-pointer">
+                                Designing Custom Haptics for Zero-Shot Grasp Transfer
+                            </h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">
+                                A deep dive into custom glove actuators, recording contact sensors at 5-DOF, and aligning grip profiles dynamically.
+                            </p>
+                        </div>
+                        <div class="border-t border-outline-variant pt-3 mt-4 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+                            <span>#HARDWARE</span>
+                            <span class="material-symbols-outlined text-xs">arrow_right_alt</span>
+                        </div>
+                    </div>
+
+                    <!-- Blog Card 3 -->
+                    <div class="md:col-span-4 bg-background p-6 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-label-caps text-[9px] text-slate-500 font-bold">MARCH 12, 2026</span>
+                            <h3 class="font-headline-md text-base text-primary font-semibold mt-1 mb-2 hover:underline cursor-pointer">
+                                Real-time Edge Inference on Low-Power Manipulators
+                            </h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">
+                                Optimization profiles for deploying unified transformer layers directly onto local robotic limbs without server latency.
+                            </p>
+                        </div>
+                        <div class="border-t border-outline-variant pt-3 mt-4 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+                            <span>#INFERENCE</span>
+                            <span class="material-symbols-outlined text-xs">arrow_right_alt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: TEAM TAB -->
+            <div id="section-team" class="tab-content hidden">
+                <div class="mb-12 border-b border-outline-variant pb-8">
+                    <h1 class="font-display-lg text-[44px] md:text-[56px] text-primary mb-4 font-semibold leading-tight">Swarm Operations Roster</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Core engineers and teleoperator supervisors managing telemetry pipelines. Dynamic status indexes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter bg-outline-variant p-gutter border border-outline-variant">
+                    <!-- Member 1 -->
+                    <div class="md:col-span-3 bg-background p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-outline-variant overflow-hidden mb-3 bg-slate-100">
+                                <video src="../videos/Img 1930.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-75"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-primary font-semibold leading-tight">Dr. Elena Vance</h4>
+                            <span class="font-label-caps text-[9px] text-slate-500 font-bold uppercase mt-0.5 inline-block">Lead AI Scientist</span>
+                        </div>
+                        <div class="border-t border-outline-variant pt-2 mt-4 text-[8px] font-label-caps text-slate-400 flex justify-between">
+                            <span>ID: Vance_E</span>
+                            <span>STATUS: ACTIVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="md:col-span-3 bg-background p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-outline-variant overflow-hidden mb-3 bg-slate-100">
+                                <video src="../videos/Img 1941.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-75"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-primary font-semibold leading-tight">Marcus Thorne</h4>
+                            <span class="font-label-caps text-[8px] text-slate-500 font-bold uppercase mt-0.5 inline-block">Hardware Architect</span>
+                        </div>
+                        <div class="border-t border-outline-variant pt-2 mt-4 text-[8px] font-label-caps text-slate-400 flex justify-between">
+                            <span>ID: Thorne_M</span>
+                            <span>STATUS: SF_NODE</span>
+                        </div>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="md:col-span-3 bg-background p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-outline-variant overflow-hidden mb-3 bg-slate-100">
+                                <video src="../videos/Finger Tip Recording.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-75"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-primary font-semibold leading-tight">Kenji Sato</h4>
+                            <span class="font-label-caps text-[8px] text-slate-500 font-bold uppercase mt-0.5 inline-block">Glove Calibration Lead</span>
+                        </div>
+                        <div class="border-t border-outline-variant pt-2 mt-4 text-[8px] font-label-caps text-slate-400 flex justify-between">
+                            <span>ID: Sato_K</span>
+                            <span>STATUS: FIELD_ACT</span>
+                        </div>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="md:col-span-3 bg-background p-4 flex flex-col justify-between min-h-[300px]">
+                        <div>
+                            <div class="w-full h-[150px] border border-outline-variant overflow-hidden mb-3 bg-slate-100">
+                                <video src="../videos/Cleaning Demo.mp4" autoplay loop muted playsinline class="w-full h-full object-cover grayscale opacity-75"></video>
+                            </div>
+                            <h4 class="font-headline-md text-base text-primary font-semibold leading-tight">Sarah Chen</h4>
+                            <span class="font-label-caps text-[8px] text-slate-500 font-bold uppercase mt-0.5 inline-block">Operations Coordinator</span>
+                        </div>
+                        <div class="border-t border-outline-variant pt-2 mt-4 text-[8px] font-label-caps text-slate-400 flex justify-between">
+                            <span>ID: Chen_S</span>
+                            <span>STATUS: ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-background text-on-surface-variant font-body-md text-body-md w-full border-t border-outline-variant mt-auto grid grid-cols-1 md:grid-cols-4 gap-8 p-margin-mobile max-w-max-width mx-auto md:ml-[280px] flex-shrink-0">
+        <div>
+            <div class="font-label-caps text-label-caps text-primary mb-4">f(i)</div>
+            <p class="text-label-sm">© 2026 Intelligence Factory. Human Intelligence for Robots. All rights reserved.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+            <a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Privacy Policy</a>
+            <a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Terms of Service</a>
+        </div>
+        <div class="flex flex-col gap-2">
+            <a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Security</a>
+            <a class="hover:text-primary transition-colors hover:scale-105 origin-left inline-block" href="#">Status</a>
+        </div>
+        <div class="flex items-start justify-end">
+            <span class="material-symbols-outlined text-primary">settings</span>
+        </div>
+    </footer>
+
+    <!-- Tab Selection script -->
+    <script>
+        const navLinksDesktop = document.querySelectorAll('.nav-link-desktop');
+        const navLinksMobile = document.querySelectorAll('.nav-link-mobile');
+        const sections = document.querySelectorAll('.tab-content');
+
+        function switchTab(targetId) {
+            // Update desktop active links
+            navLinksDesktop.forEach(link => {
+                const isTarget = link.getAttribute('data-target') === targetId;
+                if (isTarget) {
+                    link.className = "nav-link-desktop flex items-center gap-3 text-primary font-bold border-b border-primary p-2 bg-surface-container-low";
+                } else {
+                    link.className = "nav-link-desktop flex items-center gap-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 p-2 border border-transparent hover:border-outline-variant";
+                }
+            });
+
+            // Update mobile active links
+            navLinksMobile.forEach(link => {
+                const isTarget = link.getAttribute('data-target') === targetId;
+                if (isTarget) {
+                    link.className = "nav-link-mobile font-label-caps text-xs text-primary border-b border-primary pb-0.5";
+                } else {
+                    link.className = "nav-link-mobile font-label-caps text-xs text-secondary pb-0.5";
+                }
+            });
+
+            // Toggle active tabs
+            sections.forEach(sec => {
+                if (sec.id === targetId) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+        }
+
+        navLinksDesktop.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(link.getAttribute('data-target'));
+            });
+        });
+
+        navLinksMobile.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(link.getAttribute('data-target'));
+            });
+        });
+
+        const resetHome = (e) => {
+            e.preventDefault();
+            switchTab('section-home');
+        };
+        document.getElementById('brandLink').addEventListener('click', resetHome);
+        document.getElementById('brandLinkMobile').addEventListener('click', resetHome);
+    </script>
+</body>
+</html>
