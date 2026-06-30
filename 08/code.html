@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>f(i) Intelligence Factory - Blueprint</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;500;600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "on-surface-variant": "#4c4546",
+                        "outline-variant": "#cfc4c5",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#838483",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed": "#e4e2e2",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1b1b1b",
+                        "on-primary-fixed": "#1b1b1b",
+                        "secondary-container": "#e1dfdf",
+                        "on-tertiary-fixed-variant": "#454746",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#626262",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-surface": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#848484",
+                        "on-background": "#1a1c1c",
+                        "outline": "#7e7576",
+                        "tertiary-fixed": "#e2e3e1",
+                        "surface-dim": "#dadada",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-primary": "#c6c6c6",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#5e5e5e",
+                        "tertiary-fixed-dim": "#c6c7c5",
+                        "tertiary-container": "#1a1c1b",
+                        "surface-container-low": "#f3f3f4",
+                        "inverse-on-surface": "#f0f1f1",
+                        "secondary": "#5e5e5e",
+                        "surface": "#f9f9f9",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#1a1c1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-unit": "8px",
+                        "margin-desktop": "64px",
+                        "max-width": "1440px",
+                        "margin-mobile": "24px",
+                        "gutter": "1px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["\"Source Serif 4\""]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+        }
+        /* Blueprint grid system simulation */
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(to right, #cfc4c5 1px, transparent 1px),
+                linear-gradient(to bottom, #cfc4c5 1px, transparent 1px);
+            background-size: 40px 40px; /* Technical grid feel */
+            background-position: left top;
+        }
+        
+        @media (max-width: 768px) {
+            .blueprint-grid {
+                background-size: 20px 20px;
+            }
+        }
+
+        /* Hide scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .box-border-technical {
+            border: 1px solid #cfc4c5;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased flex flex-col bg-background selection:bg-primary selection:text-on-primary blueprint-grid min-h-screen">
+<!-- Compact Utility TopAppBar -->
+<header class="w-full bg-surface-container-low border-b border-outline-variant flex justify-between items-center h-12 px-6 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<a class="block flex items-center gap-3" href="#">
+<div class="font-display-lg text-[24px] leading-none text-primary tracking-tighter">f(i)</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant hidden md:block">INTELLIGENCE FACTORY</div>
+</a>
+<div class="hidden md:flex font-label-caps text-label-sm text-outline border-l border-outline-variant pl-8 h-8 items-center">
+            DOC_REF: IDX-001 / OVERVIEW
+        </div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex gap-6 border-r border-outline-variant pr-6 h-8 items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity uppercase tracking-wider" href="#">Research</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity uppercase tracking-wider" href="#">Systems</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity uppercase tracking-wider" href="#">Safety</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity uppercase tracking-wider" href="#">About</a>
+</nav>
+<button class="font-label-caps text-label-sm bg-primary text-on-primary px-3 py-1 hover:bg-inverse-surface transition-colors flex items-center gap-2">
+            JOIN_TEAM <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</button>
+</div>
+</header>
+<!-- Main Blueprint Canvas - Quadrant Layout -->
+<main class="w-full flex-grow p-4 md:p-8">
+<div class="max-w-[1600px] mx-auto">
+<!-- Top Half: Hero & Problem -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+<!-- Quadrant 1: Hero -->
+<section class="box-border-technical bg-background p-8 md:p-12 flex flex-col justify-between min-h-[400px]">
+<div>
+<div class="flex justify-between items-start mb-12">
+<p class="font-label-caps text-label-caps text-outline bg-surface-container-low px-2 py-1 inline-block border border-outline-variant">SEC_00 / MISSION</p>
+<span class="material-symbols-outlined text-outline">architecture</span>
+</div>
+<h1 class="font-headline-lg text-[56px] md:text-[72px] leading-[1.05] text-primary font-medium tracking-tight mb-6">
+                        Human Intelligence for Robots.
+                    </h1>
+</div>
+<div>
+<p class="font-body-lg text-body-md text-on-surface-variant max-w-lg mb-8 border-l-2 border-primary pl-4">
+                        We build foundation models for physical autonomy — powered by the largest collection of human demonstration data on Earth.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-caps text-label-sm px-6 py-3 hover:bg-inverse-surface transition-colors" href="#">
+                            VIEW_RESEARCH <span class="material-symbols-outlined ml-2 text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Quadrant 2: Problem Statement -->
+<section class="box-border-technical bg-surface-container-low p-8 md:p-12 flex flex-col justify-between min-h-[400px]">
+<div>
+<div class="flex justify-between items-start mb-12">
+<p class="font-label-caps text-label-caps text-outline bg-background px-2 py-1 inline-block border border-outline-variant">SEC_01 / THE_PROBLEM</p>
+<span class="material-symbols-outlined text-outline">warning</span>
+</div>
+<h2 class="font-headline-md text-[40px] leading-[1.1] text-primary mb-8 font-medium">
+                        "Robotics breaks on diversity."
+                    </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-body-md text-on-surface-variant bg-background p-6 box-border-technical">
+<p>
+                        Current robotic solutions are trained on narrow datasets in controlled environments. They fail the moment any variable changes — the object, the lighting, the surface, the grip angle.
+                    </p>
+<p>
+                        The bottleneck is not hardware. It is data — specifically, diverse, high-fidelity, multi-modal human demonstration data that reflects how the real world actually behaves.
+                    </p>
+</div>
+</section>
+</div>
+<!-- Bottom Half: Metrics & Process & Service -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Quadrant 3: Metrics (Left Col) -->
+<section class="lg:col-span-4 flex flex-col gap-4">
+<div class="box-border-technical bg-background p-6">
+<div class="flex justify-between items-center mb-6">
+<p class="font-label-caps text-label-caps text-outline bg-surface-container-low px-2 py-1 inline-block border border-outline-variant">SEC_02 / SCALE</p>
+<span class="material-symbols-outlined text-outline">bar_chart</span>
+</div>
+<h3 class="font-headline-md text-2xl mb-2">Data Factory Metrics</h3>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-1 gap-4 flex-grow">
+<div class="box-border-technical bg-surface-container-low p-6 flex flex-col justify-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-2">METRIC_01: VOLUME</p>
+<div class="font-display-lg text-[48px] leading-none text-primary tracking-tighter mb-1">10k+</div>
+<p class="font-label-sm text-outline uppercase">hrs kinetic data</p>
+</div>
+<div class="box-border-technical bg-surface-container-low p-6 flex flex-col justify-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-2">METRIC_02: WORKFORCE</p>
+<div class="font-display-lg text-[48px] leading-none text-primary tracking-tighter mb-1">500+</div>
+<p class="font-label-sm text-outline uppercase">teleoperators</p>
+</div>
+<div class="box-border-technical bg-surface-container-low p-6 flex flex-col justify-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-2">METRIC_03: EFFICIENCY</p>
+<div class="font-display-lg text-[48px] leading-none text-primary tracking-tighter mb-1">1/10×</div>
+<p class="font-label-sm text-outline uppercase">cost vs US std</p>
+</div>
+</div>
+</section>
+<!-- Quadrant 4: Process & Service Matrix (Right Col) -->
+<div class="lg:col-span-8 flex flex-col gap-4">
+<!-- Process Flow Horizontal -->
+<section class="box-border-technical bg-background p-8 flex-grow">
+<div class="flex justify-between items-start mb-8">
+<div>
+<p class="font-label-caps text-label-caps text-outline bg-surface-container-low px-2 py-1 inline-block border border-outline-variant mb-4">SEC_03 / METHOD</p>
+<h2 class="font-headline-md text-[32px] text-primary">From hand to model.</h2>
+</div>
+<span class="material-symbols-outlined text-outline">account_tree</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+<!-- Connecting Line -->
+<div class="hidden md:block absolute top-[24px] left-8 right-8 h-px bg-outline-variant z-0"></div>
+<!-- Step 01 -->
+<div class="relative z-10 box-border-technical bg-surface-container-low p-5">
+<div class="w-12 h-12 bg-background border border-outline-variant flex items-center justify-center font-label-caps text-primary mb-4">
+                                01
+                            </div>
+<h4 class="font-label-caps text-label-sm text-primary mb-2 uppercase border-b border-outline-variant pb-2">Data Factory</h4>
+<p class="font-label-sm text-on-surface-variant leading-relaxed">Teleoperators perform real manipulation tasks across diverse environments, capturing exactly how humans interact with objects.</p>
+</div>
+<!-- Step 02 -->
+<div class="relative z-10 box-border-technical bg-surface-container-low p-5">
+<div class="w-12 h-12 bg-background border border-outline-variant flex items-center justify-center font-label-caps text-primary mb-4">
+                                02
+                            </div>
+<h4 class="font-label-caps text-label-sm text-primary mb-2 uppercase border-b border-outline-variant pb-2">5-Finger Gloves</h4>
+<p class="font-label-sm text-on-surface-variant leading-relaxed">Custom hardware captures ground-truth joint angles and contact forces at 5-DOF — highest-resolution kinetic data available.</p>
+</div>
+<!-- Step 03 -->
+<div class="relative z-10 box-border-technical bg-surface-container-low p-5">
+<div class="w-12 h-12 bg-background border border-outline-variant flex items-center justify-center font-label-caps text-primary mb-4">
+                                03
+                            </div>
+<h4 class="font-label-caps text-label-sm text-primary mb-2 uppercase border-b border-outline-variant pb-2">Head-Mounted Optics</h4>
+<p class="font-label-sm text-on-surface-variant leading-relaxed">Cameras sync with gloves — visual input matched precisely to physical exertion into one coherent stream.</p>
+</div>
+</div>
+</section>
+<!-- Service Matrix (Deployment) -->
+<section class="box-border-technical bg-surface-container-low p-6">
+<div class="flex justify-between items-center mb-6">
+<p class="font-label-caps text-label-caps text-outline bg-background px-2 py-1 inline-block border border-outline-variant">SEC_04 / DEPLOYMENT_MATRIX</p>
+<span class="material-symbols-outlined text-outline">grid_on</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+<!-- Matrix Cell 1 -->
+<div class="bg-background box-border-technical p-4 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-3 text-[32px]">factory</span>
+<div class="font-label-caps text-[10px] text-primary mb-1">NODE_A</div>
+<div class="font-label-sm text-on-surface-variant">Manufacturing Facility</div>
+</div>
+<!-- Matrix Cell 2 -->
+<div class="bg-background box-border-technical p-4 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-3 text-[32px]">inventory_2</span>
+<div class="font-label-caps text-[10px] text-primary mb-1">NODE_B</div>
+<div class="font-label-sm text-on-surface-variant">Logistics Hub</div>
+</div>
+<!-- Matrix Cell 3 -->
+<div class="bg-background box-border-technical p-4 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-3 text-[32px]">biotech</span>
+<div class="font-label-caps text-[10px] text-primary mb-1">NODE_C</div>
+<div class="font-label-sm text-on-surface-variant">Lab Environments</div>
+</div>
+<!-- Matrix Cell 4 -->
+<div class="bg-background box-border-technical p-4 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-3 text-[32px]">home_iot</span>
+<div class="font-label-caps text-[10px] text-primary mb-1">NODE_D</div>
+<div class="font-label-sm text-on-surface-variant">Domestic Spaces</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Utility Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant p-4">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="font-label-caps text-label-caps text-primary bg-background px-2 py-1 border border-outline-variant">f(i) SYS_V1.0</div>
+<p class="font-label-sm text-outline hidden md:block">Human Intelligence for Robots.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">policy</span> Privacy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">gavel</span> Terms</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[14px]">security</span> Security</a>
+</div>
+<div class="font-label-caps text-[10px] text-outline text-right">
+            © 2026 INTELLIGENCE FACTORY. ALL RIGHTS RESERVED.
+        </div>
+</div>
+</footer>
+</body></html>

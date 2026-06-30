@@ -1,0 +1,287 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>f(i) | Platform &amp; Frameworks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e4e2e2",
+                        "primary": "#000000",
+                        "secondary": "#5e5e5e",
+                        "on-primary-container": "#848484",
+                        "surface-container-low": "#f3f3f4",
+                        "background": "#f9f9f9",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "primary-container": "#1b1b1b",
+                        "on-tertiary-fixed": "#1a1c1b",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "inverse-primary": "#c6c6c6",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-fixed-variant": "#454746",
+                        "tertiary-fixed": "#e2e3e1",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#7e7576",
+                        "surface": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#000000",
+                        "surface-tint": "#5e5e5e",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-secondary-container": "#626262",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#e1dfdf",
+                        "on-surface-variant": "#4c4546",
+                        "on-tertiary-container": "#838483",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-container": "#1a1c1b",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1a1c1c",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "tertiary-fixed-dim": "#c6c7c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "gutter": "1px",
+                        "grid-unit": "8px",
+                        "margin-mobile": "24px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "body-lg": ["Hanken Grotesk"],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, theme('colors.outline-variant') 1px, transparent 1px),
+                              linear-gradient(to bottom, theme('colors.outline-variant') 1px, transparent 1px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation (Web) -->
+<header class="hidden md:flex justify-between items-center h-16 px-margin-mobile w-full fixed top-0 right-0 w-[calc(100%-280px)] z-50 bg-background/80 backdrop-blur-md dark:bg-background/80 border-b border-outline-variant">
+<div class="flex items-center gap-6">
+<span class="font-label-caps text-label-caps font-bold tracking-widest text-primary uppercase">f(i) Intelligence Factory</span>
+</div>
+<nav class="flex gap-8 items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity hover:opacity-70" href="#">Research</a>
+<a class="font-label-sm text-label-sm text-primary font-medium hover:opacity-70" href="#">Systems</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity hover:opacity-70" href="#">Safety</a>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<button class="flex items-center justify-center p-2 text-on-surface-variant hover:text-primary transition-opacity hover:opacity-70">
+<span class="material-symbols-outlined">settings_input_component</span>
+</button>
+<button class="font-label-caps text-label-caps px-4 py-2 border border-primary hover:bg-primary hover:text-on-primary transition-colors">Join Team</button>
+</nav>
+</header>
+<!-- Side Navigation -->
+<aside class="fixed h-screen w-[280px] left-0 top-0 border-r border-outline-variant bg-background flex flex-col p-margin-mobile z-40 hidden md:flex">
+<div class="mb-16">
+<a class="flex flex-col gap-1 hover:opacity-70 transition-opacity" href="/">
+<span class="font-display-lg text-display-lg text-primary tracking-tighter">f(i)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Intelligence Factory</span>
+</a>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 p-3 rounded-none text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.99]">arrow_right_alt</span>
+<span class="font-label-caps text-label-caps">Index</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-none text-primary font-bold border-b border-primary opacity-80 scale-[0.99] transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">article</span>
+<span class="font-label-caps text-label-caps">Systems</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-none text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.99]">info</span>
+<span class="font-label-caps text-label-caps">About</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-none text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.99]">work</span>
+<span class="font-label-caps text-label-caps">Careers</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-none text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.99]">mail</span>
+<span class="font-label-caps text-label-caps">Contact</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-6">
+<div class="flex items-center justify-between">
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">close</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] min-h-screen pt-16 flex flex-col">
+<!-- Hero / Header Block -->
+<section class="border-b border-outline-variant px-margin-mobile md:px-margin-desktop py-24 md:py-32 grid grid-cols-1 md:grid-cols-12 gap-6 items-end relative overflow-hidden">
+<!-- Decorative Grid -->
+<div class="absolute inset-0 grid-bg opacity-30 pointer-events-none z-0"></div>
+<div class="md:col-span-12 relative z-10 flex flex-col gap-8">
+<div class="flex items-center gap-4 border-b border-outline-variant pb-4 w-max">
+<span class="font-label-caps text-label-caps text-secondary">01 / PLATFORM</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary max-w-4xl tracking-tighter leading-tight">
+                    Architectural Frameworks for Autonomous Operations.
+                 </h1>
+</div>
+</section>
+<!-- Deployment Bar (Ultra-Minimalist Horizontal Row) -->
+<section class="border-b border-outline-variant grid grid-cols-2 md:grid-cols-4 divide-x divide-outline-variant divide-y md:divide-y-0">
+<div class="p-6 md:p-8 flex items-center justify-center gap-3 group hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">memory</span>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Edge Compute</span>
+</div>
+<div class="p-6 md:p-8 flex items-center justify-center gap-3 group hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">dns</span>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Cloud Orchestration</span>
+</div>
+<div class="p-6 md:p-8 flex items-center justify-center gap-3 group hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">lan</span>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Mesh Networking</span>
+</div>
+<div class="p-6 md:p-8 flex items-center justify-center gap-3 group hover:bg-surface-container-low transition-colors cursor-pointer bg-primary">
+<span class="material-symbols-outlined text-on-primary">settings</span>
+<span class="font-label-caps text-label-caps text-on-primary tracking-widest uppercase">Deploy Protocol</span>
+</div>
+</section>
+<!-- Core Content Area (Bento-style Minimal Grid) -->
+<section class="p-margin-mobile md:p-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-px bg-outline-variant flex-1">
+<!-- Left Column: Primary System Description -->
+<div class="md:col-span-8 bg-background p-8 md:p-12 flex flex-col justify-between group hover:bg-surface transition-colors duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="font-label-caps text-label-caps border border-primary px-3 py-1">SYS_CORE_ALPHA</span>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_outward</span>
+</div>
+<div class="max-w-2xl">
+<h2 class="font-headline-md text-headline-md mb-6">Distributed Intelligence Modules</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                        Our framework enables seamless deployment of complex cognitive architectures across heterogeneous hardware environments. Built for extreme fault tolerance and mathematical precision.
+                    </p>
+<div class="flex gap-6 mt-8 border-t border-outline-variant pt-8">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary">Latency</span>
+<span class="font-label-caps text-label-caps text-primary">&lt; 2ms</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary">Throughput</span>
+<span class="font-label-caps text-label-caps text-primary">10M req/s</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Secondary Modules -->
+<div class="md:col-span-4 flex flex-col gap-px bg-outline-variant">
+<!-- Visual/Shader Block -->
+<div class="bg-background aspect-square relative overflow-hidden flex-1 group">
+<div class="absolute inset-0 bg-surface-container-low transition-colors group-hover:bg-surface-container"></div>
+<div class="absolute inset-4 border border-outline-variant/50">
+<!-- Abstract Visual Placeholder -->
+<div class="bg-cover bg-center w-full h-full opacity-80 mix-blend-multiply filter grayscale contrast-125" data-alt="A highly abstract, technical visualization of a neural network or mesh topology. Thin, glowing white lines connecting nodes on a pure black background. Minimalist, precise, high-fidelity wireframe aesthetic. No soft shadows, strict orthographic projection, evoking a sense of rigorous mathematical architecture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAl0AgBl2wdbmyzhC5RlX-z5WoUNBWTgqPvY81i4kX8O_q3rfRruwTAQE3rSvp15jrNcnTDYf4fXPAlTNBrl1uImJ8fVRbvgcJ9QOXIqL-1M33JQriUQuR9Q1jy8lFGvkOl24mbBCrnGUxLBw7qH1OW4NiaZ51NxnrwLBhZkQQyfOY13JLv67GnuTfMSJWKGs4Xy-ZDFXonTN6WcqEVTvg_zYQdliYpaAxhEQLlArkoLhdYycEH-rareAAQ1hZU9siu5GpWWd7Cl6f')"></div>
+</div>
+<div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+<span class="font-label-caps text-label-caps bg-background px-2 py-1">Topology View</span>
+<span class="material-symbols-outlined bg-background px-1 py-1">visibility</span>
+</div>
+</div>
+<!-- Specs Block -->
+<div class="bg-background p-8 flex flex-col gap-6">
+<h3 class="font-label-caps text-label-caps text-secondary mb-2">INTEGRATION SPECS</h3>
+<ul class="flex flex-col gap-4 font-label-sm text-label-sm text-primary">
+<li class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="">Runtime</span>
+<span class="text-secondary">Rust / C++</span>
+</li>
+<li class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="">Compliance</span>
+<span class="text-secondary">ISO 26262</span>
+</li>
+<li class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="">Telemetry</span>
+<span class="text-secondary">Prometheus Native</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant mt-auto grid grid-cols-1 md:grid-cols-4 gap-8 p-margin-mobile max-w-max-width mx-auto bg-background">
+<div class="md:col-span-1 flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">f(i)</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant max-w-xs">
+                    © 2024 Intelligence Factory. Human Intelligence for Robots. All rights reserved.
+                </p>
+</div>
+<div class="md:col-span-3 flex flex-wrap gap-8 justify-end items-start pt-1 md:pt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Status</a>
+</div>
+</footer>
+</main>
+
+
+</body></html>

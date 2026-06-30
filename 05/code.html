@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Intelligence Factory - Human Intelligence for Robots</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "on-surface-variant": "#4c4546",
+                        "outline-variant": "#cfc4c5",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#838483",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed": "#e4e2e2",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1b1b1b",
+                        "on-primary-fixed": "#1b1b1b",
+                        "secondary-container": "#e1dfdf",
+                        "on-tertiary-fixed-variant": "#454746",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#626262",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-surface": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#848484",
+                        "on-background": "#1a1c1c",
+                        "outline": "#7e7576",
+                        "tertiary-fixed": "#e2e3e1",
+                        "surface-dim": "#dadada",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-primary": "#c6c6c6",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#5e5e5e",
+                        "tertiary-fixed-dim": "#c6c7c5",
+                        "tertiary-container": "#1a1c1b",
+                        "surface-container-low": "#f3f3f4",
+                        "inverse-on-surface": "#f0f1f1",
+                        "secondary": "#5e5e5e",
+                        "surface": "#f9f9f9",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#1a1c1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-unit": "8px",
+                        "margin-desktop": "32px",
+                        "max-width": "1440px",
+                        "margin-mobile": "16px",
+                        "gutter": "1px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["\"Source Serif 4\""]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-lg": ["36px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["10px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.surface-container'); color: theme('colors.on-background'); }
+        .blueprint-bg {
+            background-color: theme('colors.surface-container-high');
+            background-image: 
+                linear-gradient(theme('colors.surface-dim') 1px, transparent 1px),
+                linear-gradient(90deg, theme('colors.surface-dim') 1px, transparent 1px),
+                linear-gradient(theme('colors.surface-dim') 2px, transparent 2px),
+                linear-gradient(90deg, theme('colors.surface-dim') 2px, transparent 2px);
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+            background-position: -1px -1px, -1px -1px, -2px -2px, -2px -2px;
+        }
+        .border-tech { border: 1px solid theme('colors.outline'); }
+        .sys-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex blueprint-bg p-4 md:p-8">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-[calc(100vh-64px)] w-[240px] left-8 top-8 border border-outline bg-surface-container-lowest fixed z-40 p-6 justify-between shadow-lg">
+<div>
+<div class="mb-8 border-b border-outline pb-4">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tighter leading-none">f(i)</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-2">SYS.ID: IF-01</p>
+<div class="flex items-center space-x-2 mt-4">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="sys-tag text-on-surface-variant">System Active</span>
+</div>
+</div>
+<div class="flex flex-col space-y-2">
+<a class="text-primary font-bold bg-surface-container p-2 flex items-center justify-between group border border-outline" href="#">
+<span class="font-label-caps text-label-caps">Index</span>
+<span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low p-2 transition-colors duration-150 flex items-center justify-between group border border-transparent hover:border-outline" href="#">
+<span class="font-label-caps text-label-caps">Blog</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low p-2 transition-colors duration-150 flex items-center justify-between group border border-transparent hover:border-outline" href="#">
+<span class="font-label-caps text-label-caps">About</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low p-2 transition-colors duration-150 flex items-center justify-between group border border-transparent hover:border-outline" href="#">
+<span class="font-label-caps text-label-caps">Careers</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low p-2 transition-colors duration-150 flex items-center justify-between group border border-transparent hover:border-outline" href="#">
+<span class="font-label-caps text-label-caps">Contact</span>
+</a>
+</div>
+</div>
+<div>
+<div class="flex flex-col space-y-2 mb-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150 flex items-center space-x-2" href="#">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+<span class="sys-tag">YT_LINK</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150 flex items-center space-x-2" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+<span class="sys-tag">LI_LINK</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-150 flex items-center space-x-2" href="#">
+<span class="material-symbols-outlined text-sm">close</span>
+<span class="sys-tag">X_LINK</span>
+</a>
+</div>
+<a class="block w-full border border-primary bg-primary text-on-primary hover:bg-transparent hover:text-primary transition-colors duration-150 py-2 text-center font-label-caps text-label-caps" href="#">
+                Init Sequence
+            </a>
+<p class="sys-tag text-on-tertiary-container mt-6">TS: <script>document.write(new Date().getTime())</script></p>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="w-full md:w-[calc(100%-256px)] md:ml-[256px] min-h-[calc(100vh-64px)] flex flex-col gap-4">
+<!-- Hero Section -->
+<section class="border border-outline bg-inverse-surface text-on-tertiary p-8 relative overflow-hidden shadow-lg min-h-[400px] flex flex-col justify-center text-center">
+<div class="absolute top-4 left-4 flex space-x-4 z-20">
+<span class="sys-tag text-inverse-primary border border-outline-variant/30 px-2 py-1">SEC: HERO</span>
+<div class="flex items-center space-x-2 border border-outline-variant/30 px-2 py-1">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+<span class="sys-tag text-inverse-primary">REC</span>
+</div>
+</div>
+<div class="absolute inset-0 z-0">
+<!-- Video Placeholder -->
+<div class="w-full h-full bg-primary flex items-center justify-center opacity-80 mix-blend-multiply">
+<span class="material-symbols-outlined text-6xl text-on-surface-variant animate-pulse">videocam</span>
+</div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+<p class="font-label-caps text-label-caps text-inverse-primary mb-4 border border-inverse-primary/30 px-3 py-1">Intelligence Factory // f(i)</p>
+<h1 class="font-display-lg text-display-lg text-on-primary mb-6 leading-tight uppercase tracking-tight">Human Intelligence <br/>for Robots.</h1>
+<p class="font-body-lg text-body-lg text-inverse-primary max-w-2xl mb-8">
+                    We build foundation models for physical autonomy — powered by the largest collection of human demonstration data on Earth.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center w-full">
+<a class="border border-on-primary bg-on-primary text-primary hover:bg-transparent hover:text-on-primary px-8 py-3 font-label-caps text-label-caps inline-flex items-center justify-between transition-colors w-full sm:w-auto" href="#">
+                        View research <span class="material-symbols-outlined ml-2 text-sm">arrow_right_alt</span>
+</a>
+<a class="border border-on-primary/50 bg-transparent text-on-primary hover:bg-surface-container-low/20 px-8 py-3 font-label-caps text-label-caps inline-flex items-center justify-between transition-colors w-full sm:w-auto" href="#">
+                        Meet the team <span class="material-symbols-outlined ml-2 text-sm">arrow_right_alt</span>
+</a>
+</div>
+</div>
+</section>
+<!-- The Problem Section (Light Module) -->
+<section class="border border-outline bg-surface-container-lowest shadow-lg p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+<div class="absolute top-2 right-2">
+<span class="sys-tag text-on-surface-variant">ID: PROB_STMT</span>
+</div>
+<div class="md:col-span-5 border-b md:border-b-0 md:border-r border-outline pb-4 md:pb-0 md:pr-6">
+<h2 class="font-headline-md text-headline-md text-primary">"Robotics breaks on diversity."</h2>
+</div>
+<div class="md:col-span-7 flex flex-col justify-center">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                    Current robotic solutions are trained on narrow datasets in controlled environments. They fail the moment any variable changes — the object, the lighting, the surface, the grip angle.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    The bottleneck is not hardware. It is data — specifically, diverse, high-fidelity, multi-modal human demonstration data that reflects how the real world actually behaves.
+                </p>
+</div>
+</section>
+<!-- Data Section (Dark Module + 4 Col Grid) -->
+<section class="border border-outline bg-inverse-surface text-on-tertiary shadow-lg relative">
+<div class="absolute top-2 right-2 z-10">
+<span class="sys-tag text-inverse-primary border border-outline-variant/30 px-2 py-0.5">MOD: DATA_METRICS</span>
+</div>
+<div class="border-b border-outline-variant/30 p-4 bg-primary/50">
+<p class="font-label-caps text-label-caps text-inverse-primary">01 / Data Overview</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant/30">
+<div class="border-b md:border-b-0 border-r border-outline-variant/30 p-4 flex flex-col justify-between min-h-[120px]">
+<p class="sys-tag text-inverse-primary mb-2">METRIC_01: SCALE</p>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary">10M+</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">hrs kinetic data</p>
+</div>
+</div>
+<div class="border-b md:border-b-0 border-r border-outline-variant/30 p-4 flex flex-col justify-between min-h-[120px]">
+<p class="sys-tag text-inverse-primary mb-2">METRIC_02: WORKFORCE</p>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary">5k</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">operators</p>
+</div>
+</div>
+<div class="border-r border-outline-variant/30 p-4 flex flex-col justify-between min-h-[120px]">
+<p class="sys-tag text-inverse-primary mb-2">METRIC_03: EFFICIENCY</p>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary">1/10×</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">cost vs std</p>
+</div>
+</div>
+<div class="p-4 flex flex-col justify-between min-h-[120px]">
+<p class="sys-tag text-inverse-primary mb-2">STATUS</p>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary">ACTV</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">collection floor</p>
+</div>
+</div>
+</div>
+<!-- Image Grid -->
+<div class="p-4 grid grid-cols-4 gap-2 bg-primary">
+<div class="aspect-square border border-outline-variant/30 relative overflow-hidden bg-surface-dim">
+<img alt="" class="w-full h-full object-cover filter grayscale contrast-125 opacity-70" data-alt="A person wearing a high-tech data collection glove interacting with a metallic object in a cluttered industrial workshop setting, cinematic cool lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa9K4d888oblLgAD_9P5OTlacjMsY2HUJAGeI1nHwK5QoejnIMmRfzDzpX2Kt2dXAFfPEROHiW8L6BHIVcwLBTSvKJXkDk5kkP_dWfovPs_Za07wjEV10fGKjN8YDdzhgWPUUjlMTvtxYXGWUFNGZWAwY-xkgjhLIWyp04dN2w_o2EkxGEbGV2YPVNcZEbVpejk_OLugkEnW5dYnB5PiuQ39HNtwNU-7pGJI5tH-4LQKBATlCw46i9_NBGprw_It8oWpJjIwef9vFx"/>
+<div class="absolute top-1 left-1 bg-primary px-1 border border-outline-variant/30">
+<span class="sys-tag">CAM_1</span>
+</div>
+</div>
+<div class="aspect-square border border-outline-variant/30 relative overflow-hidden bg-surface-dim">
+<img alt="" class="w-full h-full object-cover filter grayscale contrast-125 opacity-70" data-alt="Close up view of advanced sensors on a robotic hand or a special haptic feedback glove, detailed circuitry visible, stark lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa1u41Sq33k9o-mGMa7xU6WhDPhzJd5OhD-wj_HiZwj8WGHuMDRzqsVVLksLpuo4TNEjTd033zO0PQDoIrP0CSmah6bY_n_9ZnT5eKIBP-JS226Pmts2wTzSPKPJu7dPu2qu2a9I88vnoxPkzwW73tOkZQhfQ2ZXo5z-FSXvXBrzj9vnpfcJ3tnzI04xNN2STnAOcL40zoNCJehbsRQUTMnBHVBO_NKDFbpwXA25fz60C_dLVUFIDsInZ_gEt-WcuZdyMEkASK4hIi"/>
+<div class="absolute top-1 left-1 bg-primary px-1 border border-outline-variant/30">
+<span class="sys-tag">CAM_2</span>
+</div>
+</div>
+<div class="aspect-square border border-outline-variant/30 relative overflow-hidden bg-surface-dim">
+<img alt="" class="w-full h-full object-cover filter grayscale contrast-125 opacity-70" data-alt="A robot arm operating in a simulated kitchen environment, interacting with common household items, bright functional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUGofzRNOh7uq9l2GoESEV0cwXQxypEex8j6aqrOHMqJrl09Gq0B4_cShf495-r4N_cgUT3RuW-hf-c_7IWddGVR1_7T2jsQNV2tckZdJcdQOQmvkLYXTbpcMDcPzKp1el234n6_nFwJ1oPNgv1QQ4K7VFZkAIQcTv2HDWafogeK3xJzlFb1-3HuoED7A60ZqAd5oedm-50x94UogZ8KfK_8rQ924OHFZ5VqMgpJEgRRXKpjPGwcw9kQnY1XQYXtLkEw-7MkHlKslB"/>
+<div class="absolute top-1 left-1 bg-primary px-1 border border-outline-variant/30">
+<span class="sys-tag">CAM_3</span>
+</div>
+</div>
+<div class="aspect-square border border-outline-variant/30 relative overflow-hidden bg-surface-dim">
+<img alt="" class="w-full h-full object-cover filter grayscale contrast-125 opacity-70" data-alt="Wide shot of a large, austere industrial facility filled with workstations where operators are remotely controlling robots, highly structured and precise layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhGdm0XtZ23YAKts8OJyjNIuPy5VXKqllfrAbdq53H6WcyXODz3Bo5bkMwHlErdwrD_9-gjOtBQivOofDUzCgjiGJLe1mXMpTCm6E1sMvI8ACoUY_OT6XeEhgohl3GIXzaV4HhKaeVNCkC6Fu2a37H0AttoRz6ExW9sYUa2b_3j38Ut4FIZTWpMtYzhJYLWGcH-DCgdMoc8nbIHhqhSBC2CL4bdYzJNUZLym6shlpqQpUAR8eYcm0wK9BPpDwNxH0d2CYtMldU4K5N"/>
+<div class="absolute top-1 left-1 bg-primary px-1 border border-outline-variant/30">
+<span class="sys-tag">CAM_4</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Method Section (Light Module) -->
+<section class="border border-outline bg-surface-container-lowest shadow-lg relative flex flex-col md:flex-row">
+<div class="absolute top-2 right-2 z-10 bg-surface-container-lowest px-1 border border-outline">
+<span class="sys-tag text-on-surface-variant">ID: METHOD_SEQ</span>
+</div>
+<!-- Sidebar steps -->
+<div class="md:w-1/3 border-b md:border-b-0 md:border-r border-outline flex flex-col">
+<div class="border-b border-outline p-4 bg-surface-container-low">
+<p class="font-label-caps text-label-caps text-on-surface-variant">02 / Method Sequence</p>
+</div>
+<ul class="flex flex-col flex-grow">
+<li class="border-b border-outline p-4 hover:bg-surface-container-low cursor-pointer transition-colors group">
+<div class="flex items-start">
+<span class="sys-tag text-on-surface-variant mr-3">01</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary font-bold mb-1">Data Factory</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Real manipulation tasks.</p>
+</div>
+</div>
+</li>
+<li class="border-b border-outline p-4 bg-surface-container-high cursor-pointer transition-colors group border-l-2 border-l-primary">
+<div class="flex items-start">
+<span class="sys-tag text-primary mr-3">02</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary font-bold mb-1">5-Finger Gloves</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Hardware captures 5-DOF.</p>
+</div>
+</div>
+</li>
+<li class="p-4 hover:bg-surface-container-low cursor-pointer transition-colors group">
+<div class="flex items-start">
+<span class="sys-tag text-on-surface-variant mr-3">03</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary font-bold mb-1">Multi-Modal</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Vision, action, force fused.</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<!-- Diagram/Image area -->
+<div class="md:w-2/3 bg-surface-container p-6 relative flex items-center justify-center min-h-[300px]">
+<img alt="" class="w-full h-full object-cover mix-blend-luminosity opacity-40 absolute inset-0" data-alt="A highly detailed close-up of a sophisticated robotic hand with multiple joints, illuminated against a dark background, showing complex mechanical engineering and wiring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8pnYPFVFe6AM689QmLVnQ9LNQ51Nnz6dYd0ZB2JNZEHWnni1RldLY8tTjezaOnnLpEpW31hGwRklfvoZikIwQvya9ldblhQk18TtWl-zETXB_T7D896zcncklh7XHTTJ-OVf-oL3CpDk_nPPRpQEa9iBtn9aYlbD87dX7VvLfnzcZdK6NepP7t1QflVlprldU_ljf162u6ppfXOnxX_IS1TisR2ZtTvoU_QTgSBE-PBomV_KmqKoVIhBvJcNSfBp2eebVOGXlAQOI"/>
+<div class="relative z-10 bg-background border border-outline p-6 max-w-sm shadow-md w-full">
+<div class="flex justify-between items-center border-b border-outline pb-2 mb-4">
+<h4 class="font-label-caps text-label-caps text-primary">Active Capture</h4>
+<span class="sys-tag text-on-surface-variant">SEQ:02</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4">Ground-truth joint angles mapped in real-time.</p>
+<div class="h-16 w-full bg-surface-dim border border-outline grid grid-cols-5 gap-0.5 p-1">
+<!-- Abstract data representation -->
+<div class="bg-primary/30 h-full"></div>
+<div class="bg-primary/50 h-full"></div>
+<div class="bg-primary/70 h-full"></div>
+<div class="bg-primary/90 h-full"></div>
+<div class="bg-primary h-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Dark Module) -->
+<footer class="border border-outline bg-inverse-surface text-on-tertiary p-6 shadow-lg relative flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="absolute top-2 right-2">
+<span class="sys-tag text-inverse-primary border border-outline-variant/30 px-1">SYS: OFFLINE_PRP</span>
+</div>
+<div class="flex flex-col">
+<p class="font-label-caps text-label-caps text-on-primary mb-1">f(i) Intelligence Factory</p>
+<p class="sys-tag text-on-surface-variant">© 2026 / SYS.VER: 4.2</p>
+</div>
+<div class="flex space-x-6">
+<a class="sys-tag text-inverse-primary hover:text-on-primary transition-colors" href="#">Terminal</a>
+<a class="sys-tag text-inverse-primary hover:text-on-primary transition-colors" href="#">Data_Logs</a>
+<a class="sys-tag text-inverse-primary hover:text-on-primary transition-colors" href="#">Sec_Protocol</a>
+</div>
+</footer>
+</main>
+</body></html>
